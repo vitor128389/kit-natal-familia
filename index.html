@@ -670,7 +670,16 @@ mark();rs()})();
   var el = document.getElementById('socialProof');
   var nomeEl = document.getElementById('spNome');
   if(!el || !nomeEl) return;
-  var nomes = ['Patrícia', 'Juliana', 'Renata']; // nomes reais dos depoimentos; adicione mais aqui conforme tiver novos compradores reais
+  var nomes = ['Patrícia', 'Juliana', 'Renata', 'Mariana Cruz', 'Natalia Bispo Santana', 'Maria de Jesus',
+    'Simone Meneses', 'Jonas Lincon', 'Matias Ferreira', 'Janaina Fragas', 'Sonalys Medeiros de Lucena',
+    'Kleane Macario Silva', 'Sara Franca', 'Marcia Andrade de Oliveira', 'Maristela Buchweitz',
+    'Deise Avelina Felipe Saraiva', 'Wanderlea Schotten Effting', 'Michele Raymundo de Jesus Barbosa',
+    'Wanderley Moreira da Silva Junior']; // nomes reais de compradores
+  function embaralhar(arr){
+    for(var k=arr.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=arr[k]; arr[k]=arr[j]; arr[j]=t; }
+    return arr;
+  }
+  var fila = embaralhar(nomes.slice());
   var i = 0, closed = false, timer;
   el.querySelector('.sp-close').addEventListener('click', function(){
     closed = true;
@@ -679,7 +688,8 @@ mark();rs()})();
   });
   function mostrar(){
     if(closed) return;
-    nomeEl.textContent = nomes[i % nomes.length];
+    if(i >= fila.length){ fila = embaralhar(nomes.slice()); i = 0; }
+    nomeEl.textContent = fila[i];
     i++;
     el.classList.add('show');
     setTimeout(function(){ if(!closed) el.classList.remove('show'); }, 5000);
