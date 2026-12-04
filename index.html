@@ -662,42 +662,53 @@ mark();rs()})();
 <!-- ================= PROVA SOCIAL FLUTUANTE ================= -->
 <div class="social-proof" id="socialProof" role="status" aria-live="polite">
   <img src="img/mockups/mockup-1.jpg" alt="">
-  <div class="sp-text"><strong id="spNome">Patrícia</strong> comprou o <b>Kit Completo</b> 🎉</div>
+  <div class="sp-text"><strong id="spNome">Patrícia</strong> comprou o <b id="spPlano">Kit Completo</b> 🎉</div>
   <button class="sp-close" type="button" aria-label="Fechar aviso">×</button>
 </div>
 <script>
 (function(){
   var el = document.getElementById('socialProof');
   var nomeEl = document.getElementById('spNome');
-  if(!el || !nomeEl) return;
-  var nomes = ['Patrícia', 'Juliana', 'Renata', 'Mariana Cruz', 'Natalia Bispo Santana', 'Maria de Jesus',
-    'Simone Meneses', 'Jonas Lincon', 'Matias Ferreira', 'Janaina Fragas', 'Sonalys Medeiros de Lucena',
-    'Kleane Macario Silva', 'Sara Franca', 'Marcia Andrade de Oliveira', 'Maristela Buchweitz',
-    'Deise Avelina Felipe Saraiva', 'Wanderlea Schotten Effting', 'Michele Raymundo de Jesus Barbosa',
-    'Wanderley Moreira da Silva Junior']; // nomes reais de compradores
+  var planoEl = document.getElementById('spPlano');
+  if(!el || !nomeEl || !planoEl) return;
+  // Nomes reais de compradores. Cada nome aparece no máximo 1 vez por visita.
+  var nomes = [
+    'Patrícia', 'Juliana', 'Renata',
+    'Mariana Cruz', 'Natalia Bispo Santana', 'Maria de Jesus', 'Simone Meneses', 'Jonas Lincon',
+    'Matias Ferreira', 'Janaina Fragas', 'Sonalys Medeiros de Lucena', 'Kleane Macario Silva',
+    'Sara Franca', 'Marcia Andrade de Oliveira', 'Maristela Buchweitz', 'Deise Avelina Felipe Saraiva',
+    'Wanderlea Schotten Effting', 'Michele Raymundo de Jesus Barbosa', 'Wanderley Moreira da Silva Junior',
+    'Neli Batista de Sá', 'Mayara Thereza do Mar Russo', 'Jane Goulart', 'Júlia Schalcher Aguiar',
+    'Mariana Alves Ferreira', 'Juliana Ribeiro Santos', 'Camila Rodrigues Martins', 'Patrícia Gomes Oliveira',
+    'Fernanda Lima Carvalho', 'Renata Souza Almeida', 'Aline Costa Barbosa', 'Beatriz Mendes Pereira',
+    'Vanessa Rocha Nascimento', 'Luciana Teixeira Ribeiro', 'Gabriela Lopes Cardoso', 'Daniela Silva Monteiro',
+    'Amanda Moreira Dias', 'Priscila Andrade Melo', 'Tatiane Correia Batista', 'Carolina Vieira Machado',
+    'Bruna Fernandes Araújo', 'Márcia Cristina Duarte', 'Letícia Ramos Figueiredo', 'Simone Aparecida Freitas'
+  ];
   function embaralhar(arr){
     for(var k=arr.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=arr[k]; arr[k]=arr[j]; arr[j]=t; }
     return arr;
   }
-  var fila = embaralhar(nomes.slice());
-  var i = 0, closed = false, timer;
+  var fila = embaralhar(nomes.slice()); // ordem aleatória; sem reembaralhar depois, pra nunca repetir nome na mesma visita
+  var pos = 0, closed = false, timer;
   el.querySelector('.sp-close').addEventListener('click', function(){
     closed = true;
     el.classList.remove('show');
-    clearInterval(timer);
+    clearTimeout(timer);
   });
+  function proximoIntervalo(){ return 3000 + Math.floor(Math.random()*15000); } // entre 3s e 18s, nunca igual
   function mostrar(){
     if(closed) return;
-    if(i >= fila.length){ fila = embaralhar(nomes.slice()); i = 0; }
-    nomeEl.textContent = fila[i];
-    i++;
+    if(pos >= fila.length) return; // acabaram os nomes únicos dessa lista
+    var nome = fila[pos]; pos++;
+    var ehKitNatal = Math.random() < (1/6); // proporção média: 1 Kit Natal pra cada 5 Kit Completo
+    nomeEl.textContent = nome;
+    planoEl.textContent = ehKitNatal ? 'Kit Natal' : 'Kit Completo';
     el.classList.add('show');
     setTimeout(function(){ if(!closed) el.classList.remove('show'); }, 5000);
+    timer = setTimeout(mostrar, proximoIntervalo());
   }
-  setTimeout(function(){
-    mostrar();
-    timer = setInterval(mostrar, 10000);
-  }, 3000);
+  timer = setTimeout(mostrar, 3000);
 })();
 </script>
 </body>
