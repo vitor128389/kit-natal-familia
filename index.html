@@ -221,11 +221,18 @@
   .bonusstack{background:#fff}
   .bonusstack .sub{color:var(--muted);margin-bottom:22px}
   .bonus-list{list-style:none;max-width:560px;margin:0 auto;text-align:left}
-  .bonus-list li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px dashed #e7d6b8;font-size:16px}
-  .bonus-list .b-nome{font-weight:700}
+  .bonus-list li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 2px;border-bottom:1px dashed #e7d6b8;font-size:16px}
+  .bonus-list .b-nome{font-weight:700;display:flex;align-items:center;gap:14px}
+  .bonus-list .b-capa{width:50px;height:68px;object-fit:cover;border-radius:7px;box-shadow:0 4px 12px #0004;flex:0 0 auto}
   .bonus-list .b-valor{white-space:nowrap;text-align:right;font-size:14px}
   .bonus-list .b-valor s{color:var(--muted)}
   .bonus-list .b-valor b{color:var(--green);font-size:15px;margin-left:6px}
+
+  /* CRONÔMETRO DOS BÔNUS */
+  .bonus-timer{max-width:420px;margin:0 auto 26px;background:var(--red);color:#fff;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;box-shadow:0 8px 20px #b9001333}
+  .bonus-timer span{font-size:14px;text-align:center}
+  .bonus-timer strong{font-size:36px;font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1.1}
+  @media(max-width:560px){.bonus-timer strong{font-size:28px}.bonus-timer span{font-size:12.5px}}
   .bonus-total{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline;padding:14px 2px;font-weight:800;border-top:2px solid var(--ink);color:var(--ink);font-size:15px}
   .bonus-total strong{color:var(--red);font-size:19px}
   .economia{max-width:560px;margin:18px auto 28px;background:var(--green);color:#fff;border-radius:16px;padding:18px 20px;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;box-shadow:0 8px 20px #1d5a3640}
@@ -470,11 +477,29 @@ mark();rs()})();
     <span class="eyebrow" style="color:var(--red)">Só no Kit Completo</span>
     <h2>4 bônus que acompanham o seu kit</h2>
     <p class="sub">Esses itens já vêm inclusos, sem custo a mais, quando você garante o Kit Completo.</p>
+    <div class="bonus-timer">
+      <span>Todos esses bônus ficam garantidos se você comprar em até:</span>
+      <strong id="bonusCountdown">10:00</strong>
+    </div>
+    <script>
+    (function(){
+      var el = document.getElementById('bonusCountdown');
+      if(!el) return;
+      var total = 10*60;
+      function tick(){
+        var m = Math.floor(total/60), s = total%60;
+        el.textContent = (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+        total = total<=0 ? 10*60 : total-1;
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+    </script>
     <ul class="bonus-list">
-      <li><span class="b-nome">🖼️ Mais de 30 Plaquinhas para Fotos</span><span class="b-valor"><s>de R$ 27</s> <b>GRÁTIS</b></span></li>
-      <li><span class="b-nome">🎗️ Faixa decorativa "Feliz Natal"</span><span class="b-valor"><s>de R$ 47</s> <b>GRÁTIS</b></span></li>
-      <li><span class="b-nome">🎅 6 Personagens de Natal de Molinha de Papel</span><span class="b-valor"><s>de R$ 67</s> <b>GRÁTIS</b></span></li>
-      <li><span class="b-nome">✂️ 15 Enfeites de Papel para Montar e Pendurar</span><span class="b-valor"><s>de R$ 97</s> <b>GRÁTIS</b></span></li>
+      <li><span class="b-nome"><img src="img/bonus/plaquinhas.webp" alt="Capa do bônus Plaquinhas para Fotos" class="b-capa">Mais de 30 Plaquinhas para Fotos</span><span class="b-valor"><s>de R$ 27</s> <b>GRÁTIS</b></span></li>
+      <li><span class="b-nome"><img src="img/bonus/faixa.webp" alt="Capa do bônus Faixa decorativa Feliz Natal" class="b-capa">Faixa decorativa "Feliz Natal"</span><span class="b-valor"><s>de R$ 47</s> <b>GRÁTIS</b></span></li>
+      <li><span class="b-nome"><img src="img/bonus/personagens.webp" alt="Capa do bônus 6 Personagens de Molinha de Papel" class="b-capa">6 Personagens de Natal de Molinha de Papel</span><span class="b-valor"><s>de R$ 67</s> <b>GRÁTIS</b></span></li>
+      <li><span class="b-nome"><img src="img/bonus/enfeites.webp" alt="Capa do bônus 15 Enfeites de Papel" class="b-capa">15 Enfeites de Papel para Montar e Pendurar</span><span class="b-valor"><s>de R$ 97</s> <b>GRÁTIS</b></span></li>
     </ul>
     <div class="bonus-total"><span>Valor total em bônus</span><strong>R$ 238,00</strong></div>
     <div class="economia"><span class="ico">💰</span><span>Comprando hoje, você <strong>economiza R$ 238,00</strong> em bônus</span></div>
