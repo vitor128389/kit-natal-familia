@@ -226,12 +226,13 @@
   .bonus-list .b-valor{white-space:nowrap;text-align:right;font-size:14px}
   .bonus-list .b-valor s{color:var(--muted)}
   .bonus-list .b-valor b{color:var(--green);font-size:15px;margin-left:6px}
-  .bonus-total,.bonus-hoje{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline;padding:14px 2px;font-weight:800}
-  .bonus-total{border-top:2px solid var(--ink);margin-top:2px;color:var(--ink);font-size:15px}
+  .bonus-total{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline;padding:14px 2px;font-weight:800;border-top:2px solid var(--ink);color:var(--ink);font-size:15px}
   .bonus-total strong{color:var(--red);font-size:19px}
-  .bonus-hoje{color:var(--green);font-size:17px;margin-bottom:28px}
-  .bonus-hoje strong{font-size:26px}
-  @media(max-width:560px){.bonus-list li{font-size:14px;padding:12px 2px}.bonus-hoje{font-size:15px}.bonus-hoje strong{font-size:21px}}
+  .economia{max-width:560px;margin:18px auto 28px;background:var(--green);color:#fff;border-radius:16px;padding:18px 20px;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;box-shadow:0 8px 20px #1d5a3640}
+  .economia .ico{font-size:26px;flex:0 0 auto}
+  .economia span{font-size:16px;font-weight:700;line-height:1.3}
+  .economia strong{display:block;font-size:24px;font-weight:900}
+  @media(max-width:560px){.bonus-list li{font-size:14px;padding:12px 2px}.economia{padding:14px 16px;gap:10px}.economia span{font-size:14px}.economia strong{font-size:20px}}
 
   /* GARANTIA */
   .garantia{max-width:640px;margin:28px auto 0;background:var(--cream);border:2px dashed var(--green);border-radius:18px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start;text-align:left}
@@ -476,7 +477,7 @@ mark();rs()})();
       <li><span class="b-nome">✂️ 15 Enfeites de Papel para Montar e Pendurar</span><span class="b-valor"><s>de R$ 97</s> <b>GRÁTIS</b></span></li>
     </ul>
     <div class="bonus-total"><span>Valor total em bônus</span><strong>R$ 238,00</strong></div>
-    <div class="bonus-hoje"><span>Hoje, no Kit Completo, esses bônus saem por</span><strong>GRÁTIS</strong></div>
+    <div class="economia"><span class="ico">💰</span><span>Comprando hoje, você <strong>economiza R$ 238,00</strong> em bônus</span></div>
     <a class="btn" href="#pacotes">Quero o Kit Completo com todos os bônus</a>
   </div>
 </section>
