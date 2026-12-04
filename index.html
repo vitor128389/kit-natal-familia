@@ -661,7 +661,7 @@ mark();rs()})();
 
 <!-- ================= PROVA SOCIAL FLUTUANTE ================= -->
 <div class="social-proof" id="socialProof" role="status" aria-live="polite">
-  <img src="img/mockups/mockup-1.jpg" alt="">
+  <img id="spImg" src="img/mockups/mockup-1.jpg" alt="">
   <div class="sp-text"><strong id="spNome">Patrícia</strong> comprou o <b id="spPlano">Kit Completo</b> 🎉</div>
   <button class="sp-close" type="button" aria-label="Fechar aviso">×</button>
 </div>
@@ -670,6 +670,7 @@ mark();rs()})();
   var el = document.getElementById('socialProof');
   var nomeEl = document.getElementById('spNome');
   var planoEl = document.getElementById('spPlano');
+  var imgEl = document.getElementById('spImg');
   if(!el || !nomeEl || !planoEl) return;
   // Nomes reais de compradores. Cada nome aparece no máximo 1 vez por visita.
   var nomes = [
@@ -704,6 +705,7 @@ mark();rs()})();
     var ehKitNatal = Math.random() < (1/6); // proporção média: 1 Kit Natal pra cada 5 Kit Completo
     nomeEl.textContent = nome;
     planoEl.textContent = ehKitNatal ? 'Kit Natal' : 'Kit Completo';
+    imgEl.src = ehKitNatal ? 'img/mockups/capa-basico.webp' : 'img/mockups/mockup-1.jpg';
     el.classList.add('show');
     setTimeout(function(){ el.classList.remove('show'); }, 5000);
     timer = setTimeout(mostrar, proximoIntervalo());
