@@ -690,22 +690,23 @@ mark();rs()})();
     return arr;
   }
   var fila = embaralhar(nomes.slice()); // ordem aleatória; sem reembaralhar depois, pra nunca repetir nome na mesma visita
-  var pos = 0, closed = false, timer;
+  var pos = 0, timer;
   el.querySelector('.sp-close').addEventListener('click', function(){
-    closed = true;
+    // Fecha só o aviso atual; a rotação continua, só demora mais um pouco pro próximo.
     el.classList.remove('show');
     clearTimeout(timer);
+    timer = setTimeout(mostrar, intervaloAposFechar());
   });
   function proximoIntervalo(){ return 3000 + Math.floor(Math.random()*15000); } // entre 3s e 18s, nunca igual
+  function intervaloAposFechar(){ return 6000 + Math.floor(Math.random()*9000); } // entre 6s e 15s, quando fecha no X
   function mostrar(){
-    if(closed) return;
     if(pos >= fila.length) return; // acabaram os nomes únicos dessa lista
     var nome = fila[pos]; pos++;
     var ehKitNatal = Math.random() < (1/6); // proporção média: 1 Kit Natal pra cada 5 Kit Completo
     nomeEl.textContent = nome;
     planoEl.textContent = ehKitNatal ? 'Kit Natal' : 'Kit Completo';
     el.classList.add('show');
-    setTimeout(function(){ if(!closed) el.classList.remove('show'); }, 5000);
+    setTimeout(function(){ el.classList.remove('show'); }, 5000);
     timer = setTimeout(mostrar, proximoIntervalo());
   }
   timer = setTimeout(mostrar, 3000);
