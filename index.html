@@ -698,7 +698,7 @@ mark();rs()})();
     timer = setTimeout(mostrar, intervaloAposFechar());
   });
   function proximoIntervalo(){ return 3000 + Math.floor(Math.random()*15000); } // entre 3s e 18s, nunca igual
-  function intervaloAposFechar(){ return 6000 + Math.floor(Math.random()*9000); } // entre 6s e 15s, quando fecha no X
+  function intervaloAposFechar(){ return 8000 + Math.floor(Math.random()*12000); } // entre 8s e 20s, quando fecha no X
   function mostrar(){
     if(pos >= fila.length) return; // acabaram os nomes únicos dessa lista
     var nome = fila[pos]; pos++;
