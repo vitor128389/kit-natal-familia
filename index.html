@@ -426,53 +426,6 @@
   </div>
 </section>
 
-<!-- ================= DEPOIMENTOS ================= -->
-<section class="red-bg proof center" id="depoimentos">
-  <div class="wrap">
-    <p class="eyebrow">Do outro lado do WhatsApp</p>
-    <h2>Quem já usou está contando como foi</h2>
-    <p class="sub">Mensagens de famílias que já imprimiram o kit e jogaram juntas.</p>
-    <div class="dep-car">
-      <button class="dep-btn dep-prev" type="button" aria-label="Depoimento anterior">‹</button>
-      <div class="dep-row" id="depRow">
-        <img src="img/depoimentos/wpp-1.webp" alt="Depoimento da cliente Patrícia no WhatsApp" loading="lazy" width="440">
-        <img src="img/depoimentos/wpp-2.webp" alt="Depoimento da cliente Juliana no WhatsApp" loading="lazy" width="440">
-        <img src="img/depoimentos/wpp-3.webp" alt="Depoimento da cliente Renata no WhatsApp" loading="lazy" width="440">
-        <img src="img/depoimentos/wpp-4.webp" alt="Depoimento de cliente no WhatsApp" loading="lazy" width="440">
-      </div>
-      <button class="dep-btn dep-next" type="button" aria-label="Próximo depoimento">›</button>
-    </div>
-    <div class="dep-dots" id="depDots"></div>
-  </div>
-</section>
-<style>
-.dep-car{position:relative;margin-top:22px}
-.dep-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.dep-row::-webkit-scrollbar{display:none}
-.dep-row img{flex:0 0 82%;max-width:320px;height:auto;border-radius:16px;scroll-snap-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);background:#fff}
-@media(min-width:700px){.dep-row img{flex:0 0 calc((100% - 32px)/3);max-width:none}}
-.dep-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#b3121f;font-size:30px;line-height:40px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-.dep-prev{left:-6px}.dep-next{right:-6px}
-.dep-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
-.dep-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .2s}
-.dep-dots button.on{background:#fff;width:22px;border-radius:6px}
-#depoimentos .dep-row img{width:auto;flex:0 0 78%;max-width:300px}
-@media(min-width:700px){#depoimentos .dep-row img{flex:0 0 calc((100% - 32px)/3);max-width:300px}#depoimentos .dep-row{justify-content:flex-start}}
-</style>
-<script>
-(function(){var r=document.getElementById('depRow');if(!r)return;var im=r.querySelectorAll('img'),d=document.getElementById('depDots'),i=0,tm;
-for(var k=0;k<im.length;k++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Depoimento '+(k+1));(function(k){b.onclick=function(){go(k);rs()}})(k);d.appendChild(b)}
-function pos(n){return im[n].offsetLeft-r.offsetLeft-(r.clientWidth-im[n].clientWidth)/2}
-function go(n){i=(n+im.length)%im.length;var max=r.scrollWidth-r.clientWidth;if(pos(i)>max+4&&n>i)i=0;r.scrollTo({left:Math.max(0,Math.min(pos(i),max)),behavior:'smooth'});mark()}
-function mark(){var bs=d.children;for(var k=0;k<bs.length;k++)bs[k].className=k===i?'on':''}
-function rs(){clearInterval(tm);tm=setInterval(function(){var max=r.scrollWidth-r.clientWidth;if(r.scrollLeft>=max-4)go(0);else go(i+1)},3500)}
-document.querySelector('.dep-prev').onclick=function(){go(i-1);rs()};
-document.querySelector('.dep-next').onclick=function(){var max=r.scrollWidth-r.clientWidth;if(r.scrollLeft>=max-4)go(0);else go(i+1);rs()};
-var st;r.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var c=r.scrollLeft+r.clientWidth/2,b=0,bd=1e9;for(var k=0;k<im.length;k++){var m=im[k].offsetLeft-r.offsetLeft+im[k].clientWidth/2,dd=Math.abs(m-c);if(dd<bd){bd=dd;b=k}}i=b;mark()},150)});
-r.addEventListener('touchstart',function(){clearInterval(tm)},{passive:true});r.addEventListener('touchend',rs,{passive:true});
-mark();rs()})();
-</script>
-
 <!-- ================= BÔNUS EMPILHADOS ================= -->
 <section class="bonusstack center" id="bonus">
   <div class="wrap narrow">
@@ -559,6 +512,53 @@ mark();rs()})();
     <p class="fine">Produto digital para imprimir. Nenhum produto físico será enviado. Impressão e materiais de montagem não incluídos.</p>
   </div>
 </section>
+
+<!-- ================= DEPOIMENTOS ================= -->
+<section class="red-bg proof center" id="depoimentos">
+  <div class="wrap">
+    <p class="eyebrow">Do outro lado do WhatsApp</p>
+    <h2>Quem já usou está contando como foi</h2>
+    <p class="sub">Mensagens de famílias que já imprimiram o kit e jogaram juntas.</p>
+    <div class="dep-car">
+      <button class="dep-btn dep-prev" type="button" aria-label="Depoimento anterior">‹</button>
+      <div class="dep-row" id="depRow">
+        <img src="img/depoimentos/wpp-1.webp" alt="Depoimento da cliente Patrícia no WhatsApp" loading="lazy" width="440">
+        <img src="img/depoimentos/wpp-2.webp" alt="Depoimento da cliente Juliana no WhatsApp" loading="lazy" width="440">
+        <img src="img/depoimentos/wpp-3.webp" alt="Depoimento da cliente Renata no WhatsApp" loading="lazy" width="440">
+        <img src="img/depoimentos/wpp-4.webp" alt="Depoimento de cliente no WhatsApp" loading="lazy" width="440">
+      </div>
+      <button class="dep-btn dep-next" type="button" aria-label="Próximo depoimento">›</button>
+    </div>
+    <div class="dep-dots" id="depDots"></div>
+  </div>
+</section>
+<style>
+.dep-car{position:relative;margin-top:22px}
+.dep-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dep-row::-webkit-scrollbar{display:none}
+.dep-row img{flex:0 0 82%;max-width:320px;height:auto;border-radius:16px;scroll-snap-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);background:#fff}
+@media(min-width:700px){.dep-row img{flex:0 0 calc((100% - 32px)/3);max-width:none}}
+.dep-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#b3121f;font-size:30px;line-height:40px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.dep-prev{left:-6px}.dep-next{right:-6px}
+.dep-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.dep-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .2s}
+.dep-dots button.on{background:#fff;width:22px;border-radius:6px}
+#depoimentos .dep-row img{width:auto;flex:0 0 78%;max-width:300px}
+@media(min-width:700px){#depoimentos .dep-row img{flex:0 0 calc((100% - 32px)/3);max-width:300px}#depoimentos .dep-row{justify-content:flex-start}}
+</style>
+<script>
+(function(){var r=document.getElementById('depRow');if(!r)return;var im=r.querySelectorAll('img'),d=document.getElementById('depDots'),i=0,tm;
+for(var k=0;k<im.length;k++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Depoimento '+(k+1));(function(k){b.onclick=function(){go(k);rs()}})(k);d.appendChild(b)}
+function pos(n){return im[n].offsetLeft-r.offsetLeft-(r.clientWidth-im[n].clientWidth)/2}
+function go(n){i=(n+im.length)%im.length;var max=r.scrollWidth-r.clientWidth;if(pos(i)>max+4&&n>i)i=0;r.scrollTo({left:Math.max(0,Math.min(pos(i),max)),behavior:'smooth'});mark()}
+function mark(){var bs=d.children;for(var k=0;k<bs.length;k++)bs[k].className=k===i?'on':''}
+function rs(){clearInterval(tm);tm=setInterval(function(){var max=r.scrollWidth-r.clientWidth;if(r.scrollLeft>=max-4)go(0);else go(i+1)},3500)}
+document.querySelector('.dep-prev').onclick=function(){go(i-1);rs()};
+document.querySelector('.dep-next').onclick=function(){var max=r.scrollWidth-r.clientWidth;if(r.scrollLeft>=max-4)go(0);else go(i+1);rs()};
+var st;r.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var c=r.scrollLeft+r.clientWidth/2,b=0,bd=1e9;for(var k=0;k<im.length;k++){var m=im[k].offsetLeft-r.offsetLeft+im[k].clientWidth/2,dd=Math.abs(m-c);if(dd<bd){bd=dd;b=k}}i=b;mark()},150)});
+r.addEventListener('touchstart',function(){clearInterval(tm)},{passive:true});r.addEventListener('touchend',rs,{passive:true});
+mark();rs()})();
+</script>
 
 <!-- ================= FAQ ================= -->
 <section class="faq center">
