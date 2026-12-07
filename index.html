@@ -184,21 +184,43 @@
   footer{text-align:center;font-size:12px;color:var(--muted);padding:26px 20px}
 
   /* POP-UP R$ 17,90 */
-  .modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+  .modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:14px;z-index:1000}
   .modal.open{display:flex}
-  .modal .box{background:#fff;border-radius:24px;max-width:430px;width:100%;padding:30px 24px 24px;text-align:center;position:relative;border:4px solid var(--gold);animation:pop .25s ease}
+  .modal .box{background:var(--cream);border-radius:20px;max-width:460px;width:100%;max-height:94vh;overflow:auto;text-align:center;position:relative;animation:pop .25s ease;box-shadow:0 20px 60px #0008}
   @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
-  .modal .close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:26px;color:var(--muted);cursor:pointer}
-  .modal .wait{font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--red);text-transform:uppercase}
-  .modal h3{font-family:Lobster,cursive;font-weight:400;font-size:32px;color:var(--green);margin:6px 0 10px;line-height:1.15}
-  .modal p{color:var(--muted);font-size:15px}
-  .modal ul{list-style:none;text-align:left;margin:16px auto;max-width:300px}
-  .modal li{padding:5px 0 5px 26px;position:relative;font-size:15px}
-  .modal li::before{content:"🎁";position:absolute;left:0}
-  .modal .old{text-decoration:line-through;color:var(--muted);font-size:15px;margin-top:8px}
-  .modal .new{font-size:48px;font-weight:900;color:var(--red);line-height:1.05}
-  .modal .btn{display:block;width:100%;margin-top:16px}
-  .modal .no{display:block;margin-top:14px;font-size:13px;color:var(--muted);text-decoration:underline;cursor:pointer;background:none;border:0;width:100%}
+  .modal .m-top{background:var(--green);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.08em;padding:14px 44px;position:relative}
+  .modal .close{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:20px;line-height:30px;cursor:pointer}
+  .modal .m-body{padding:16px 18px 18px}
+  .modal .wait{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+  .modal h3{font-family:Lobster,cursive;font-weight:400;font-size:30px;color:var(--green);margin:2px 0 4px;line-height:1.15}
+  .modal p{color:var(--muted);font-size:14px}
+  .modal .m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+  .modal .m-grid figure{background:#fff;border:1px solid #eadfcd;border-radius:12px;padding:6px 6px 8px}
+  .modal .m-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block}
+  .modal .m-grid figcaption{font-size:11.5px;font-weight:700;line-height:1.25;margin-top:6px;color:var(--ink)}
+  .modal .old{color:var(--muted);font-size:15px;margin-top:4px}
+  .modal .new{font-size:50px;font-weight:900;color:var(--green);line-height:1.05}
+  .modal .new small{font-size:22px;vertical-align:top;line-height:2}
+  .modal .m-eco{display:inline-block;background:#ffe6b0;color:var(--ink);font-weight:700;font-size:12.5px;padding:4px 12px;border-radius:8px;margin-top:4px}
+  .modal .btn{display:block;width:100%;margin-top:14px;padding:16px 18px;font-size:15px}
+  .modal .no{display:block;margin-top:12px;font-size:13.5px;color:var(--ink);text-decoration:underline;cursor:pointer;background:none;border:0;width:100%}
+  .modal .m-fine{font-size:11.5px;margin-top:8px}
+
+  /* RESUMO DOS PLANOS */
+  .recap{background:#fff;padding:56px 0}
+  .recap h2{color:var(--green)}
+  .recap-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 10px}
+  .recap-card{background:var(--cream);border:2px solid #eadfcd;border-radius:18px;padding:20px 12px 18px;position:relative}
+  .recap-card.best{background:var(--red);border-color:var(--red);color:#fff}
+  .recap-card .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:800;font-size:10.5px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .recap-card h3{font-family:Lobster,cursive;font-weight:400;font-size:24px;color:var(--green);margin:4px 0}
+  .recap-card.best h3{color:#fff}
+  .recap-card p{font-size:13px;min-height:52px}
+  .recap-preco{font-size:30px;font-weight:900;color:var(--red);margin:6px 0 10px}
+  .recap-card.best .recap-preco{color:var(--gold)}
+  .recap-card .btn{padding:14px 10px;font-size:13px;width:100%}
+  .recap .fine{color:var(--muted);font-size:13px}
+  @media(max-width:420px){.recap-grid{grid-template-columns:1fr}.recap-card p{min-height:0}}
 
   /* O QUE CHEGA: versão simples, fundo branco */
   .get{background:#fff!important;color:var(--ink)!important}
@@ -381,6 +403,59 @@
 })();
 </script>
 
+<!-- ================= PACOTES ================= -->
+<section class="pricing center" id="pacotes">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--red)">Imprima, reúna e brinque</span>
+    <h2>Escolha o seu kit de Natal</h2>
+    <p class="sub">Dois pacotes digitais. Pagamento único. Entrega imediata no WhatsApp.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Kit Natal</h3>
+        <p class="desc">Mais de 100 jogos de Natal para reunir a família depois da ceia.</p>
+        <div class="price"><span class="cur">R$</span><span class="val">9,90</span><span class="once">pagamento único</span></div>
+        <a class="btn" href="#" data-open-upsell>Quero os jogos</a>
+        <details class="inclui">
+          <summary>Ver o que inclui</summary>
+          <ul>
+            <li>Mais de 100 jogos de Natal</li>
+            <li>Gabarito dos jogos</li>
+            <li>PDF em A4 e Carta</li>
+            <li>Entrega no WhatsApp</li>
+          </ul>
+        </details>
+      </div>
+      <div class="plan best">
+        <div class="tag">⭐ O mais escolhido</div>
+        <h3>Kit Natal Completo</h3>
+        <p class="desc">Todos os jogos + artesanatos de molinha, enfeites e plaquinhas para fotos.</p>
+        <div class="price"><span class="cur">R$</span><span class="val">27,90</span><span class="once">pagamento único</span></div>
+        <a class="btn" href="https://pay.wiapy.com/Dwy5LS53di">Quero o Completo</a>
+        <details class="inclui">
+          <summary>Ver o que inclui</summary>
+          <ul>
+            <li>Tudo do Kit Natal, com mais de 100 jogos</li>
+            <li>Mais de 30 plaquinhas para fotos <em>BÔNUS</em></li>
+            <li>Faixa decorativa "Feliz Natal" <em>BÔNUS</em></li>
+            <li>6 personagens de Natal com molinha de papel <em>BÔNUS</em></li>
+            <li>15 enfeites de papel para montar e pendurar <em>BÔNUS</em></li>
+            <li>Placar do Natal: campeonato da família com placar em tempo real <em>BÔNUS</em></li>
+            <li>PDF em A4 e Carta · Entrega no WhatsApp</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    <div class="garantia">
+      <div class="garantia-ico">🛡️</div>
+      <div>
+        <strong>Garantia de 7 dias</strong>
+        <p>Baixe os arquivos, imprima e teste os jogos com a família. Se não gostar, é só pedir reembolso em até 7 dias — sem perguntas.</p>
+      </div>
+    </div>
+    <p class="fine">Produto digital para imprimir. Nenhum produto físico será enviado. Impressão e materiais de montagem não incluídos.</p>
+  </div>
+</section>
+
 <!-- ================= O QUE CHEGA ================= -->
 <section class="get center">
   <div class="wrap narrow">
@@ -444,56 +519,27 @@
   </div>
 </section>
 
-<!-- ================= PACOTES ================= -->
-<section class="pricing center" id="pacotes">
-  <div class="wrap">
-    <span class="eyebrow" style="color:var(--red)">Imprima, reúna e brinque</span>
-    <h2>Escolha o seu kit de Natal</h2>
-    <p class="sub">Dois pacotes digitais. Pagamento único. Entrega imediata no WhatsApp.</p>
-    <div class="plans">
-      <div class="plan">
+<!-- ================= RESUMO DOS PLANOS ================= -->
+<section class="recap center">
+  <div class="wrap narrow">
+    <span class="eyebrow" style="color:var(--red)">Você já está preparando a ceia</span>
+    <h2>Agora é só escolher o seu kit</h2>
+    <div class="recap-grid">
+      <div class="recap-card">
         <h3>Kit Natal</h3>
-        <p class="desc">Mais de 100 jogos de Natal para reunir a família depois da ceia.</p>
-        <div class="price"><span class="cur">R$</span><span class="val">9,90</span><span class="once">pagamento único</span></div>
+        <p>Mais de 100 jogos + gabarito</p>
+        <div class="recap-preco">R$ 9,90</div>
         <a class="btn" href="#" data-open-upsell>Quero os jogos</a>
-        <details class="inclui">
-          <summary>Ver o que inclui</summary>
-          <ul>
-            <li>Mais de 100 jogos de Natal</li>
-            <li>Gabarito dos jogos</li>
-            <li>PDF em A4 e Carta</li>
-            <li>Entrega no WhatsApp</li>
-          </ul>
-        </details>
       </div>
-      <div class="plan best">
+      <div class="recap-card best">
         <div class="tag">⭐ O mais escolhido</div>
         <h3>Kit Natal Completo</h3>
-        <p class="desc">Todos os jogos + artesanatos de molinha, enfeites e plaquinhas para fotos.</p>
-        <div class="price"><span class="cur">R$</span><span class="val">27,90</span><span class="once">pagamento único</span></div>
+        <p>Jogos + 5 bônus (molinha, enfeites, plaquinhas, faixa e Placar do Natal)</p>
+        <div class="recap-preco">R$ 27,90</div>
         <a class="btn" href="https://pay.wiapy.com/Dwy5LS53di">Quero o Completo</a>
-        <details class="inclui">
-          <summary>Ver o que inclui</summary>
-          <ul>
-            <li>Tudo do Kit Natal, com mais de 100 jogos</li>
-            <li>Mais de 30 plaquinhas para fotos <em>BÔNUS</em></li>
-            <li>Faixa decorativa "Feliz Natal" <em>BÔNUS</em></li>
-            <li>6 personagens de Natal com molinha de papel <em>BÔNUS</em></li>
-            <li>15 enfeites de papel para montar e pendurar <em>BÔNUS</em></li>
-            <li>Placar do Natal: campeonato da família com placar em tempo real <em>BÔNUS</em></li>
-            <li>PDF em A4 e Carta · Entrega no WhatsApp</li>
-          </ul>
-        </details>
       </div>
     </div>
-    <div class="garantia">
-      <div class="garantia-ico">🛡️</div>
-      <div>
-        <strong>Garantia de 7 dias</strong>
-        <p>Baixe os arquivos, imprima e teste os jogos com a família. Se não gostar, é só pedir reembolso em até 7 dias — sem perguntas.</p>
-      </div>
-    </div>
-    <p class="fine">Produto digital para imprimir. Nenhum produto físico será enviado. Impressão e materiais de montagem não incluídos.</p>
+    <p class="fine">Pagamento único · Entrega no WhatsApp · Garantia de 7 dias</p>
   </div>
 </section>
 
@@ -575,21 +621,26 @@ mark();rs()})();
 <!-- ================= POP-UP R$ 17,90 ================= -->
 <div class="modal" id="upsell" role="dialog" aria-modal="true" aria-labelledby="upsell-title">
   <div class="box">
-    <button class="close" aria-label="Fechar" data-close>×</button>
-    <div class="wait">Espera! Oferta só agora</div>
-    <h3 id="upsell-title">Leve o Kit Completo por só R$&nbsp;17,90</h3>
-    <p>Por <strong>R$ 8 a mais</strong>, você leva tudo do Completo, que custa R$ 27,90 fora deste aviso:</p>
-    <ul>
-      <li>Mais de 100 jogos de Natal</li>
-      <li><strong>6 personagens com molinha de papel</strong></li>
-      <li><strong>15 enfeites para montar e pendurar</strong></li>
-      <li>Bônus: +30 plaquinhas para fotos e faixa "Feliz Natal"</li>
-      <li><strong>Bônus: Placar do Natal, o campeonato da família com placar em tempo real</strong></li>
-    </ul>
-    <div class="old">de R$ 27,90</div>
-    <div class="new">R$ 17,90</div>
-    <a class="btn" href="https://pay.wiapy.com/IQisX0DQ4">Sim, quero o Completo por R$&nbsp;17,90</a>
-    <a class="no" href="https://pay.wiapy.com/yUAU2_b9vM">Não, quero só o Kit Natal por R$ 9,90</a>
+    <div class="m-top">UMA OFERTA PARA COMPLETAR SEU NATAL<button class="close" aria-label="Fechar" data-close>×</button></div>
+    <div class="m-body">
+      <div class="wait">Kit Natal Completo</div>
+      <h3 id="upsell-title">Leve o kit completo por menos</h3>
+      <p>Jogos, artesanatos, enfeites e o Placar do Natal para a família inteira.</p>
+      <div class="m-grid">
+        <figure><img src="img/mockups/capa-basico.webp" alt="Kit Natal em Família com mais de 100 jogos"><figcaption>+100 jogos para animar a ceia</figcaption></figure>
+        <figure><img src="img/bonus/personagens.webp" alt="6 personagens de molinha de papel"><figcaption>6 personagens de molinha</figcaption></figure>
+        <figure><img src="img/bonus/enfeites.webp" alt="15 enfeites de papel para pendurar"><figcaption>15 enfeites para pendurar</figcaption></figure>
+        <figure><img src="img/bonus/placar.webp" alt="Placar do Natal"><figcaption>Placar do Natal em tempo real</figcaption></figure>
+        <figure><img src="img/bonus/plaquinhas.webp" alt="Mais de 30 plaquinhas para fotos"><figcaption>+30 plaquinhas para fotos</figcaption></figure>
+        <figure><img src="img/bonus/faixa.webp" alt="Faixa decorativa Feliz Natal"><figcaption>Faixa "Feliz Natal"</figcaption></figure>
+      </div>
+      <div class="old">De <s>R$ 27,90</s> por</div>
+      <div class="new"><small>R$</small> 17,90</div>
+      <div class="m-eco">Você economiza R$ 10,00 no Completo</div>
+      <a class="btn" href="https://pay.wiapy.com/IQisX0DQ4">Quero o Completo por R$&nbsp;17,90</a>
+      <a class="no" href="https://pay.wiapy.com/yUAU2_b9vM">Prefiro continuar só com os jogos por R$ 9,90</a>
+      <p class="m-fine">Pagamento único, sem mensalidade. Arquivos digitais · Entrega pelo WhatsApp.</p>
+    </div>
   </div>
 </div>
 
