@@ -196,3 +196,34 @@ body.tvmode .op{font-size:3vw}
 
 @media(min-width:700px){.eq{gap:12px;padding:14px 18px}.eq input{font-size:22px}.eq .ico{font-size:34px}.eq .val{font-size:36px;min-width:60px}}
 body.tvmode .eq input{font-size:3vw}body.tvmode .eq .val{font-size:4vw}
+
+/* cadeados e réveillon */
+.card.lock{position:relative;opacity:.8}
+.card.lock:after{content:"🔒";position:absolute;top:8px;right:10px;font-size:18px}
+.sec-t.rev{color:#1b2f6b}
+.sec-t .cad{background:#1b2f6b;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.05em;margin-left:6px;vertical-align:middle}
+.card.rv{border-color:#d9def0}
+.revban{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:linear-gradient(135deg,#1b2f6b,#0d1838);color:#fff;border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 16px #0d183840}
+.revban .ic{font-size:30px}
+.revban b{display:block;font-size:15px}
+.revban small{display:block;font-size:12px;opacity:.85}
+.revban span:nth-child(2){flex:1}
+.revban .go{background:var(--gold);color:#0d1838;font-weight:900;border-radius:10px;padding:8px 10px;font-size:13px;white-space:nowrap}
+.palco.revp{background:radial-gradient(circle at 50% 0,#2a4594,#1b2f6b 55%,#0d1838);box-shadow:0 12px 30px #0d183850}
+.rlist{list-style:none;text-align:left;max-width:520px;margin:14px auto;display:grid;gap:8px;font-size:14.5px}
+.rlist li{background:#ffffff14;border-radius:12px;padding:9px 12px}
+.rfotos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:520px;margin:6px auto 14px}
+.rfotos img{width:100%;border-radius:8px;box-shadow:0 4px 10px #0006}
+.rpreco{margin:4px 0 12px}
+.rpreco s{opacity:.7}
+.rpreco b{font-size:40px;font-weight:900;color:var(--gold);margin-left:6px}
+.rpreco small{display:block;font-size:12px;opacity:.85}
+.codin{width:100%;max-width:320px;border:2px solid #f1e3cf;border-radius:12px;padding:12px;font-size:18px;text-align:center;text-transform:uppercase;margin:10px 0}
+.cnt{font-weight:900;font-size:clamp(46px,13vw,120px);margin:18px 0 6px;font-variant-numeric:tabular-nums;color:#fff}
+.cnt.big{font-size:clamp(140px,40vw,380px);color:var(--gold);line-height:1}
+.cnt.feliz{font-size:clamp(44px,12vw,130px);color:var(--gold);animation:pulsa .8s infinite alternate}
+@keyframes pulsa{to{transform:scale(1.08)}}
+.fogos{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fogos span{position:absolute;bottom:-40px;animation:sobe 2.4s ease-out infinite}
+@keyframes sobe{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-110vh);opacity:0}}
+body.tvmode .cnt{font-size:16vw}body.tvmode .cnt.big{font-size:40vh}

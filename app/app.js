@@ -1,17 +1,21 @@
 (function(){
 'use strict';
 var HASH_LIB='liberar-natal-N4T7', CODIGO='NOITEFELIZ';
+var HASH_REV='liberar-reveillon-R26V', CODIGO_REV='FELIZ2027';
+var LINK_REV='https://pay.wiapy.com/Tqu-OxlUHD', PRECO_REV='12,90', PRECO_REV_DE='19,90';
 var LINK_COMPLETO='https://pay.wiapy.com/IQisX0DQ4';
 var KEY='knf_app_v1';
 var tela=document.getElementById('tela'), pr=document.getElementById('print');
 
 /* ---------- estado ---------- */
-var S={lib:false,vol:true,teams:[{n:'Renas',ic:'🦌',p:0},{n:'Duendes',ic:'🧝',p:0},{n:'Bonecos',ic:'⛄',p:0}],nomes:''};
+var S={lib:false,rev:false,vol:true,teams:[{n:'Renas',ic:'🦌',p:0},{n:'Duendes',ic:'🧝',p:0},{n:'Bonecos',ic:'⛄',p:0}],nomes:''};
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv)for(var k in sv)S[k]=sv[k];}catch(e){}
 function salva(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function libera(){S.lib=true;salva();}
-if(location.hash.indexOf(HASH_LIB)>-1){libera();history.replaceState(null,'',location.pathname);}
-window.addEventListener('hashchange',function(){if(location.hash.indexOf(HASH_LIB)>-1){libera();history.replaceState(null,'',location.pathname);go('home',true);}});
+function liberaRev(){S.rev=true;salva();}
+function checaHash(){var h=location.hash,ok=false;if(h.indexOf(HASH_LIB)>-1){libera();ok=true;}if(h.indexOf(HASH_REV)>-1){liberaRev();ok=true;}if(ok)history.replaceState(null,'',location.pathname);return ok;}
+checaHash();
+window.addEventListener('hashchange',function(){if(checaHash())go('home',true);});
 
 /* ---------- utilidades ---------- */
 function $(s,r){return (r||document).querySelector(s);}
@@ -53,8 +57,11 @@ function ligaPontos(){$$('[data-pt]').forEach(function(b){b.onclick=function(){v
 
 /* ---------- roteador ---------- */
 var VIEWS={};
+var REV_V={rev_conta:1,rev_quiz:1,rev_vd:1,rev_prov:1};
+var LIVRES={home:1,bloqNatal:1,bloqRev:1};
 function go(v,sub){limpa();window.scrollTo(0,0);
-  if(!S.lib){trava();return;}
+  if(!S.lib&&!S.rev){trava();return;}
+  if(!LIVRES[v]){if(REV_V[v]&&!S.rev)v='bloqRev';else if(!REV_V[v]&&!S.lib)v='bloqNatal';}
   if(!sub&&v!=='home')history.pushState({v:v},'','');
   (VIEWS[v]||VIEWS.home)();liga();
 }
@@ -66,7 +73,7 @@ function trava(){
   '<div class="box"><h4>Já comprei o Completo</h4><input id="cod" placeholder="Código de acesso" autocomplete="off"><div class="err" id="err"></div><button class="btn g" id="bCod">Liberar meu app</button></div>'+
   '<div class="box"><h4>Ainda não tenho o Completo</h4><p>Leve o app + todos os bônus do Kit Completo.</p><a class="btn" style="text-decoration:none;margin-top:10px" href="'+LINK_COMPLETO+'">Quero o Kit Completo</a></div></div></main>';
   liga();
-  $('#bCod').onclick=function(){var c=$('#cod').value.trim().toUpperCase().replace(/\s/g,'');if(c===CODIGO){libera();ding();go('home',true);}else{$('#err').textContent='Código inválido. Confira o código que chegou junto com seu kit.';}};
+  $('#bCod').onclick=function(){var c=$('#cod').value.trim().toUpperCase().replace(/\s/g,'');if(c===CODIGO||c===CODIGO_REV){if(c===CODIGO)libera();else liberaRev();ding();go('home',true);}else{$('#err').textContent='Código inválido. Confira o código que chegou junto com seu kit.';}};
 }
 
 /* ---------- home ---------- */
@@ -76,8 +83,11 @@ VIEWS.home=function(){
     ['placar','🏆','Placar da família','Pontos por equipe']];
   tela.innerHTML=topo('App Noite de Natal')+'<main>'+
   '<div class="hero"><h2>A noite de Natal começa aqui</h2><p>Escolha um jogo, espelhe na TV se quiser e chame a família.</p></div>'+
-  '<div class="sec-t">🎮 Jogar na tela</div><div class="grid">'+jogos.map(function(j){return '<button class="card" data-v="'+j[0]+'"><div class="ic">'+j[1]+'</div><b>'+j[2]+'</b><small>'+j[3]+'</small></button>';}).join('')+'</div>'+
-  '<div class="sec-t">🖨️ Para imprimir</div><div class="grid"><button class="card pr" data-v="imprimir"><div class="ic">🖨️</div><b>Jogos para imprimir</b><small>Cada jogo separado, em A4</small></button></div>'+
+  '<div class="sec-t">🎮 Jogar na tela</div><div class="grid">'+jogos.map(function(j){return '<button class="card'+(S.lib?'':' lock')+'" data-v="'+j[0]+'"><div class="ic">'+j[1]+'</div><b>'+j[2]+'</b><small>'+j[3]+'</small></button>';}).join('')+'</div>'+
+  '<div class="sec-t">🖨️ Para imprimir</div><div class="grid"><button class="card pr'+(S.lib?'':' lock')+'" data-v="imprimir"><div class="ic">🖨️</div><b>Jogos para imprimir</b><small>Cada jogo separado, em A4</small></button></div>'+
+  '<div class="sec-t rev">🎆 Réveillon em Família'+(S.rev?'':' <span class="cad">🔒 Bloqueado</span>')+'</div>'+
+  (S.rev?'':'<button class="revban" data-v="bloqRev"><span class="ic">🥂</span><span><b>Libere os jogos da virada</b><small>Contagem regressiva, quiz do Ano Novo e mais · R$ '+PRECO_REV+'</small></span><span class="go">Liberar →</span></button>')+
+  '<div class="grid">'+[['rev_conta','⏳','Contagem da virada','Até a meia-noite'],['rev_quiz','🌍','Quiz do Ano Novo','Pelo mundo'],['rev_vd','🎲','Verdade ou desafio','Da virada'],['rev_prov','🤔','Quem é mais provável?','Em 2027']].map(function(j){return '<button class="card rv'+(S.rev?'':' lock')+'" data-v="'+j[0]+'"><div class="ic">'+j[1]+'</div><b>'+j[2]+'</b><small>'+j[3]+'</small></button>';}).join('')+'</div>'+
   '<div class="box"><h4>📺 Como jogar na TV</h4><p>No celular, use "Espelhar tela" / "Transmitir" para a sua Smart TV ou Chromecast, e toque em <b>📺 TV</b> para deixar tudo grande. No computador, ligue o cabo HDMI na TV.</p></div>'+
   '</main>';
   $$('[data-v]').forEach(function(b){b.onclick=function(){go(b.dataset.v);};});
@@ -221,6 +231,66 @@ VIEWS.placar=function(){
   $('#pZ').onclick=function(){if(!confirmar('Zerar os pontos de todas as equipes?'))return;S.teams.forEach(function(t){t.p=0;});salva();go('placar',true);};
 };
 
+/* =================== BLOQUEIOS =================== */
+VIEWS.bloqNatal=function(){
+  tela.innerHTML=topo('App Noite de Natal')+'<main>'+volta()+'<div class="palco"><div style="font-size:56px">🎄🔒</div><h3>Jogos de Natal bloqueados</h3><p class="sub" style="margin:8px auto 0;max-width:520px">Bingo com voz, quiz na TV, mímica, roleta, amigo secreto, placar e os jogos para imprimir fazem parte do <b>Kit Natal em Família Completo</b>.</p>'+
+  '<a class="btn" style="text-decoration:none;margin-top:16px" href="'+LINK_COMPLETO+'">🔓 Liberar por R$ 17,90</a></div>'+codBox()+'</main>';
+  ligaCod();
+};
+VIEWS.bloqRev=function(){
+  var fotos=['02-bingo-da-virada-1','06-quiz-ano-novo-pelo-mundo','11-verdade-ou-desafio','21-cartao-das-12-uvas'];
+  tela.innerHTML=topo('Réveillon em Família')+'<main>'+volta()+'<div class="palco revp"><div style="font-size:52px">🥂🔒</div><h3>Kit Réveillon em Família</h3>'+
+  '<p class="sub" style="margin:8px auto 0;max-width:540px">Do Natal à virada: libere a área Réveillon no app e receba os PDFs com mais de 20 jogos para a noite do dia 31.</p>'+
+  '<ul class="rlist"><li>⏳ <b>Contagem regressiva da virada</b> na TV, com fogos e voz</li><li>🌍 <b>Quiz do Ano Novo pelo mundo</b> com placar</li><li>🎲 <b>Verdade ou desafio</b> da virada</li><li>🤔 <b>Quem é mais provável em 2027?</b></li><li>📄 <b>32 páginas em PDF</b>: bingo da virada, cartão das 12 uvas, bingo de metas, placas para fotos e roteiro da virada</li></ul>'+
+  '<div class="rfotos">'+fotos.map(function(f){return '<img src="/img/reveillon/'+f+'.jpg" alt="">';}).join('')+'</div>'+
+  '<div class="rpreco"><s>R$ '+PRECO_REV_DE+'</s> <b>R$ '+PRECO_REV+'</b><small>pagamento único</small></div>'+
+  '<a class="btn" style="text-decoration:none" href="'+LINK_REV+'">🔓 Liberar o Réveillon</a><p class="sub" style="margin-top:10px;font-size:12.5px">Depois da compra, o acesso chega no seu e-mail e WhatsApp.</p></div>'+codBox()+'</main>';
+  ligaCod();
+};
+function codBox(){return '<div class="box" style="text-align:center"><h4>Já comprei</h4><p>Abra o link que chegou no seu e-mail/WhatsApp ou digite o código:</p><input id="cod" class="codin" placeholder="Código de acesso" autocomplete="off"><div class="err" id="err"></div><button class="btn g s" id="bCod">Liberar</button></div>';}
+function ligaCod(){$('#bCod').onclick=function(){var c=$('#cod').value.trim().toUpperCase().replace(/\s/g,'');if(c===CODIGO){libera();ding();go('home',true);}else if(c===CODIGO_REV){liberaRev();ding();go('home',true);}else $('#err').textContent='Código inválido.';};}
+
+/* =================== RÉVEILLON =================== */
+function proxAno(){var d=new Date();var y=d.getFullYear();if(d.getMonth()===0&&d.getDate()===1)return null;return y+1;}
+var RC={teste:false,fim:0};
+VIEWS.rev_conta=function(){
+  var ano=new Date().getFullYear()+((new Date().getMonth()===0&&new Date().getDate()<=1)?0:1);
+  tela.innerHTML=topo('Contagem da Virada')+'<main>'+volta()+'<div class="palco revp" id="cp"><h3>Contagem regressiva</h3><div class="sub">para '+ano+'</div><div class="cnt" id="cn">--</div><div class="sub" id="cs"></div>'+
+  '<div class="linha"><button class="btn w s" id="cT">▶ Testar os últimos 10 segundos</button></div><div class="fogos" id="fg"></div></div><div class="box"><h4>📺 Dica</h4><p>Deixe esta tela aberta na TV a partir das 23h50. Nos últimos 10 segundos, os números ficam enormes e o app conta em voz alta.</p></div></main>';
+  var alvo=RC.teste?RC.fim:new Date(ano,0,1,0,0,0).getTime(),ult=-1,festa=false;
+  function tick(){var r=Math.ceil((alvo-Date.now())/1000),cn=$('#cn');if(!cn)return;
+    if(r<=0){if(!festa){festa=true;cn.textContent='FELIZ '+ano+'!';var bt=$('#cT');if(bt)bt.style.display='none';cn.classList.add('feliz');$('#cs').textContent='🎆🎇🥂';fogos();fala('Feliz ano novo!');ding();setTimeout(ding,300);setTimeout(ding,600);RC.teste=false;}return;}
+    if(r<=10){cn.textContent=r;cn.classList.add('big');if(r!==ult){ult=r;som(660+r*30,.25);fala(String(r));}$('#cs').textContent='';}
+    else{cn.classList.remove('big');var h=Math.floor(r/3600),m=Math.floor(r%3600/60),ss=r%60;var dd=Math.floor(h/24),hh=h%24;cn.textContent=(dd?dd+'d ':'')+String(hh).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');$('#cs').textContent=dd?'dias · horas : minutos : segundos':'horas : minutos : segundos';}}
+  tick();timers.push(setInterval(tick,200));
+  $('#cT').onclick=function(){RC.teste=true;RC.fim=Date.now()+10500;go('rev_conta',true);};
+  function fogos(){var f=$('#fg');if(!f)return;var em=['🎆','🎇','✨','🎉','🥂','⭐'];for(var i=0;i<28;i++){var sp=document.createElement('span');sp.textContent=em[i%em.length];sp.style.left=Math.random()*100+'%';sp.style.animationDelay=(Math.random()*1.5)+'s';sp.style.fontSize=(26+Math.random()*30)+'px';f.appendChild(sp);}}
+};
+var QR={ord:null,i:0};
+VIEWS.rev_quiz=function(){
+  if(!QR.ord)QR.ord=emb(QUIZ_REV.map(function(_,i){return i;}));
+  var q=QUIZ_REV[QR.ord[QR.i%QR.ord.length]];
+  tela.innerHTML=topo('Quiz do Ano Novo')+'<main>'+volta()+'<div class="palco revp"><div class="sub">Pergunta '+(QR.i%QR.ord.length+1)+' de '+QR.ord.length+'</div><div class="timer" id="qt">20s</div>'+
+  '<div class="perg">'+esc(q[0])+'</div><div class="ops">'+q[1].map(function(o,k){return '<div class="op" data-k="'+k+'"><i>'+'ABC'[k]+'</i>'+esc(o)+'</div>';}).join('')+'</div>'+
+  '<div class="linha"><button class="btn" id="qR">Revelar resposta</button><button class="btn w" id="qP">Próxima →</button></div><div id="qpts"></div></div></main>';
+  function revela(){limpa();$$('.op').forEach(function(o){o.classList.add(+o.dataset.k===q[2]?'ok':'no');});ding();$('#qpts').innerHTML='<div class="sub" style="margin-top:10px">Quem acertou?</div>'+pontosEquipes();ligaPontos();}
+  cron(20,$('#qt'),revela);$('#qR').onclick=revela;$('#qP').onclick=function(){QR.i++;go('rev_quiz',true);};
+};
+VIEWS.rev_vd=function(){
+  tela.innerHTML=topo('Verdade ou Desafio')+'<main>'+volta()+'<div class="palco revp"><h3>Verdade ou desafio da virada</h3><div class="sub">Escolha e sorteie. Vale pular uma vez por rodada!</div>'+
+  '<div class="carta" id="vc">🎲</div><div class="linha"><button class="btn" data-t="V">🗣️ Verdade</button><button class="btn g" data-t="D">🔥 Desafio</button><button class="btn w s" data-t="X">Surpresa</button></div></div></main>';
+  $$('[data-t]').forEach(function(b){b.onclick=function(){var t=b.dataset.t,l=VD_REV.filter(function(x){return t==='X'||x[0]===t;}),c=l[Math.floor(Math.random()*l.length)];$('#vc').innerHTML='<div><div style="font-size:16px;color:#c8102e;letter-spacing:.1em">'+(c[0]==='V'?'VERDADE':'DESAFIO')+'</div>'+esc(c[1])+'</div>';ding();};});
+};
+var PR={ord:null,i:0};
+VIEWS.rev_prov=function(){
+  if(!PR.ord)PR.ord=emb(PROVAVEL_REV);
+  var t=PR.ord[PR.i%PR.ord.length];
+  tela.innerHTML=topo('Quem é mais provável?')+'<main>'+volta()+'<div class="palco revp"><h3>Quem é mais provável de...</h3><div class="sub">Contem até 3 e todo mundo aponta para alguém!</div>'+
+  '<div class="carta">...'+esc(t)+' em '+(new Date().getFullYear()+1)+'?</div><div class="timer" id="pt">3</div><div class="linha"><button class="btn" id="p3">👉 Contar até 3</button><button class="btn w" id="pP">Próxima →</button></div></div></main>';
+  $('#p3').onclick=function(){var n=3,el=$('#pt');el.textContent=n;tic();var x=setInterval(function(){n--;if(n<=0){clearInterval(x);el.textContent='APONTEM! 👉';buzina();}else{el.textContent=n;tic();}},800);timers.push(x);};
+  $('#pP').onclick=function(){PR.i++;go('rev_prov',true);};
+};
+
 /* =================== IMPRIMIR =================== */
 function pag(sub,inst,corpo,emo){return '<div class="pg"><div class="pgin"><div class="pt"><div class="n">NATAL <span>'+(emo||'🎅')+'</span></div><div class="s">'+sub+'</div>'+(inst?'<div class="i">'+inst+'</div>':'')+'</div>'+corpo+'<div class="pf">Kit Natal em Família · App Noite de Natal</div></div></div>';}
 function imprime(html){pr.innerHTML=html;setTimeout(function(){window.print();},350);}
@@ -293,7 +363,7 @@ VIEWS.imprimir=function(){
 };
 
 /* expõe geradores para teste */
-window.__knf={pgBingo:pgBingo,pgQuiz:pgQuiz,pgCaca:pgCaca,pgLab:pgLab,pgMimica:pgMimica,pgEmojis:pgEmojis,pgMemoria:pgMemoria,pgTrilha:pgTrilha,pgTroca:pgTroca,pgRouba:pgRouba,pgPlacas:pgPlacas,pgAmigo:pgAmigo,go:go};
+window.__knf={S:S,pgBingo:pgBingo,pgQuiz:pgQuiz,pgCaca:pgCaca,pgLab:pgLab,pgMimica:pgMimica,pgEmojis:pgEmojis,pgMemoria:pgMemoria,pgTrilha:pgTrilha,pgTroca:pgTroca,pgRouba:pgRouba,pgPlacas:pgPlacas,pgAmigo:pgAmigo,go:go};
 
 go('home',true);
 })();

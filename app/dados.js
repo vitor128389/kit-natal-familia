@@ -97,3 +97,38 @@ var PLACAS = ['HO HO HO!','CADÊ O PANETONE?','EU FUI BONZINHO!','TIME PAVÊ','S
 var TROCA = ['Fique com seu presente.','Troque com a pessoa à direita.','Troque com a pessoa à esquerda.',
   'Pegue o presente de alguém e entregue o seu a essa pessoa.','Escolha duas outras pessoas para trocarem entre si.',
   'Todo mundo passa o presente para a direita ao mesmo tempo.'];
+
+/* ===== Réveillon ===== */
+var QUIZ_REV = [
+  ['Qual lugar é o primeiro do mundo a entrar no Ano Novo?',['Ilha Kiritimati, em Kiribati','Tóquio, no Japão','Rio de Janeiro'],0],
+  ['Na Espanha, quantas uvas se comem nas badaladas da meia-noite?',['7','10','12'],2],
+  ['No Brasil, qual cor de roupa é a mais tradicional na virada?',['Preta','Branca','Roxa'],1],
+  ['Segundo a tradição brasileira, quantas ondas se pulam na virada?',['3','7','12'],1],
+  ['Em Nova York, o que desce na contagem regressiva da Times Square?',['Uma bola iluminada','Uma estrela','Um balão'],0],
+  ['Em que cidade fica a famosa queima de fogos de Copacabana?',['Salvador','Rio de Janeiro','Recife'],1],
+  ['Em que época acontece o Ano Novo Chinês?',['Sempre em 1º de janeiro','Entre janeiro e fevereiro','Em julho'],1],
+  ['Como se chama a festa de Ano Novo na Escócia?',['Hogmanay','Oktoberfest','Halloween'],0],
+  ['Quantos dias terá o ano de 2027?',['364','365','366'],1],
+  ['Qual é o próximo ano bissexto depois de 2027?',['2028','2029','2030'],0],
+  ['Na tradição popular, usar amarelo na virada atrai o quê?',['Dinheiro e prosperidade','Chuva','Sono'],0],
+  ['Na Itália, de que cor é a roupa íntima tradicional da virada?',['Azul','Verde','Vermelha'],2],
+  ['No Japão, quantas vezes os templos tocam o sino na virada?',['12','108','365'],1],
+  ['Na Dinamarca, o que se quebra na porta dos amigos na virada?',['Ovos','Pratos','Copos de plástico'],1],
+  ['O nome "janeiro" vem de qual deus romano?',['Jano','Júpiter','Marte'],0]
+];
+var VD_REV = [
+  ['V','Qual foi o momento mais engraçado do seu ano?'],['V','Qual promessa de Ano Novo você nunca cumpriu?'],
+  ['V','O que você quer aprender no ano que vem?'],['V','Qual foi o melhor passeio que você fez este ano?'],
+  ['V','Quem da família mais te fez rir este ano?'],['V','Qual mania você quer largar no ano novo?'],
+  ['V','Qual foi a sua maior conquista do ano?'],['V','Se pudesse repetir um dia deste ano, qual seria?'],
+  ['V','Qual música marcou o seu ano?'],['V','O que você quer agradecer a alguém desta sala?'],
+  ['D','Faça a contagem de 10 a 0 com a voz mais dramática que conseguir'],['D','Imite fogos de artifício só com a boca'],
+  ['D','Dance a música que estiver tocando por 15 segundos'],['D','Faça um discurso de brinde de 20 segundos'],
+  ['D','Imite alguém da família na hora da virada'],['D','Pule 7 ondas imaginárias fazendo um pedido em cada'],
+  ['D','Faça um pedido para o ano novo em voz alta'],['D','Fale "Feliz Ano Novo" em 3 línguas'],
+  ['D','Dê um abraço em quem está à sua esquerda'],['D','Faça a pose da foto oficial do ano']
+];
+var PROVAVEL_REV = ['dormir antes da meia-noite','viajar para outro país','ficar famoso na internet','esquecer a promessa de Ano Novo ainda em janeiro',
+  'aprender a cozinhar um prato novo','chegar atrasado no próximo almoço de família','começar a academia e parar no mês seguinte','adotar um bichinho',
+  'ganhar uma competição','mudar totalmente o visual','organizar a próxima festa da família','comer a última fatia do pavê',
+  'acordar primeiro no dia 1º','chorar na contagem regressiva','tirar mais fotos na virada'];
