@@ -483,6 +483,43 @@
   </div>
 </section>
 
+<!-- ================= BÔNUS EMPILHADOS ================= -->
+<section class="bonusstack center" id="bonus">
+  <div class="wrap narrow">
+    <span class="eyebrow" style="color:var(--red)">Só no Kit Completo</span>
+    <h2>6 bônus que acompanham o seu kit</h2>
+    <p class="sub">Esses itens já vêm inclusos, sem custo a mais, quando você garante o Kit Completo.</p>
+    <div class="bonus-timer">
+      <span>Todos esses bônus ficam garantidos se você comprar em até:</span>
+      <strong id="bonusCountdown">10:00</strong>
+    </div>
+    <script>
+    (function(){
+      var el = document.getElementById('bonusCountdown');
+      if(!el) return;
+      var total = 10*60;
+      function tick(){
+        var m = Math.floor(total/60), s = total%60;
+        el.textContent = (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+        total = total<=0 ? 10*60 : total-1;
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+    </script>
+    <ul class="bonus-list">
+      <li><span class="b-nome"><img src="img/app/tela-home.webp" alt="App Noite de Natal" class="b-capa" style="object-fit:cover;object-position:top">🆕 App Noite de Natal: jogos na TV e para imprimir</span><span class="b-valor"><s>de R$ 147</s> <b>GRÁTIS</b></span></li>
+      <li><span class="b-nome"><img src="img/bonus/personagens.webp" alt="Capa do bônus 6 Personagens de Molinha de Papel" class="b-capa">6 Personagens de Natal de Molinha de Papel</span><span class="b-valor"><s>de R$ 27</s> <b>GRÁTIS</b></span></li>
+      <li><span class="b-nome"><img src="img/bonus/enfeites.webp" alt="Capa do bônus 15 Enfeites de Papel" class="b-capa">15 Enfeites de Papel para Montar e Pendurar</span><span class="b-valor"><s>de R$ 47</s> <b>GRÁTIS</b></span></li>
+      <li><span class="b-nome"><img src="img/bonus/faixa.webp" alt="Capa do bônus Faixa decorativa Feliz Natal" class="b-capa">Faixa decorativa "Feliz Natal"</span><span class="b-valor"><s>de R$ 67</s> <b>GRÁTIS</b></span></li>
+      <li><span class="b-nome"><img src="img/bonus/plaquinhas.webp" alt="Capa do bônus Plaquinhas para Fotos" class="b-capa">Mais de 30 Plaquinhas para Fotos</span><span class="b-valor"><s>de R$ 97</s> <b>GRÁTIS</b></span></li>
+      <li><span class="b-nome"><img src="img/bonus/placar.webp" alt="Capa do bônus Placar do Natal" class="b-capa">Placar do Natal: o campeonato da família com placar em tempo real</span><span class="b-valor"><s>de R$ 197</s> <b>GRÁTIS</b></span></li>
+    </ul>
+    <div class="bonus-total"><span>Valor total em bônus</span><span class="bt-val"><s>R$ 582,00</s><b>GRÁTIS</b></span></div>
+    <div class="economia"><span class="ico">💰</span><span>Comprando hoje, você <strong>economiza R$ 582,00</strong> em bônus</span></div>
+  </div>
+</section>
+
 <!-- ================= PACOTES ================= -->
 <section class="pricing center" id="pacotes">
   <div class="wrap">
@@ -565,42 +602,7 @@
   </div>
 </section>
 
-<!-- ================= BÔNUS EMPILHADOS ================= -->
-<section class="bonusstack center" id="bonus">
-  <div class="wrap narrow">
-    <span class="eyebrow" style="color:var(--red)">Só no Kit Completo</span>
-    <h2>6 bônus que acompanham o seu kit</h2>
-    <p class="sub">Esses itens já vêm inclusos, sem custo a mais, quando você garante o Kit Completo.</p>
-    <div class="bonus-timer">
-      <span>Todos esses bônus ficam garantidos se você comprar em até:</span>
-      <strong id="bonusCountdown">10:00</strong>
-    </div>
-    <script>
-    (function(){
-      var el = document.getElementById('bonusCountdown');
-      if(!el) return;
-      var total = 10*60;
-      function tick(){
-        var m = Math.floor(total/60), s = total%60;
-        el.textContent = (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
-        total = total<=0 ? 10*60 : total-1;
-      }
-      tick();
-      setInterval(tick, 1000);
-    })();
-    </script>
-    <ul class="bonus-list">
-      <li><span class="b-nome"><img src="img/app/tela-home.webp" alt="App Noite de Natal" class="b-capa" style="object-fit:cover;object-position:top">🆕 App Noite de Natal: jogos na TV e para imprimir</span><span class="b-valor"><s>de R$ 147</s> <b>GRÁTIS</b></span></li>
-      <li><span class="b-nome"><img src="img/bonus/personagens.webp" alt="Capa do bônus 6 Personagens de Molinha de Papel" class="b-capa">6 Personagens de Natal de Molinha de Papel</span><span class="b-valor"><s>de R$ 27</s> <b>GRÁTIS</b></span></li>
-      <li><span class="b-nome"><img src="img/bonus/enfeites.webp" alt="Capa do bônus 15 Enfeites de Papel" class="b-capa">15 Enfeites de Papel para Montar e Pendurar</span><span class="b-valor"><s>de R$ 47</s> <b>GRÁTIS</b></span></li>
-      <li><span class="b-nome"><img src="img/bonus/faixa.webp" alt="Capa do bônus Faixa decorativa Feliz Natal" class="b-capa">Faixa decorativa "Feliz Natal"</span><span class="b-valor"><s>de R$ 67</s> <b>GRÁTIS</b></span></li>
-      <li><span class="b-nome"><img src="img/bonus/plaquinhas.webp" alt="Capa do bônus Plaquinhas para Fotos" class="b-capa">Mais de 30 Plaquinhas para Fotos</span><span class="b-valor"><s>de R$ 97</s> <b>GRÁTIS</b></span></li>
-      <li><span class="b-nome"><img src="img/bonus/placar.webp" alt="Capa do bônus Placar do Natal" class="b-capa">Placar do Natal: o campeonato da família com placar em tempo real</span><span class="b-valor"><s>de R$ 197</s> <b>GRÁTIS</b></span></li>
-    </ul>
-    <div class="bonus-total"><span>Valor total em bônus</span><span class="bt-val"><s>R$ 582,00</s><b>GRÁTIS</b></span></div>
-    <div class="economia"><span class="ico">💰</span><span>Comprando hoje, você <strong>economiza R$ 582,00</strong> em bônus</span></div>
-  </div>
-</section>
+
 
 <!-- ================= RESUMO DOS PLANOS ================= -->
 <section class="recap center">
