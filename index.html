@@ -403,6 +403,86 @@
 })();
 </script>
 
+<!-- ================= APP NOITE DE NATAL (só no Completo) ================= -->
+<style>
+  .appx{background:radial-gradient(circle at 50% 0,#c4102a,#8c000e 60%,#5e0009);color:#fff;text-align:center;overflow:hidden}
+  .appx .eyebrow{color:var(--gold)}
+  .appx h2{color:#fff}
+  .appx h2 span{color:var(--gold)}
+  .appx .sub{color:#ffe7e9;max-width:640px;margin:0 auto 22px}
+  .appx .selo{display:inline-block;background:var(--gold);color:#8c000e;font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:7px 16px;margin-bottom:14px;box-shadow:0 4px 0 #d9a900}
+  .appx .tvimg{max-width:760px;width:100%;margin:0 auto;border-radius:18px;box-shadow:0 18px 40px #0006}
+  .appx .cap{font-size:13px;color:#ffd9dd;margin-top:10px}
+  .appx .feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:26px auto 0;text-align:left}
+  @media(min-width:760px){.appx .feats{grid-template-columns:repeat(4,1fr)}}
+  .appx .feat{background:#ffffff14;border:1px solid #ffffff2b;border-radius:14px;padding:12px}
+  .appx .feat b{display:block;font-size:15px;color:#fff}
+  .appx .feat small{display:block;font-size:12.5px;color:#ffd9dd;line-height:1.35;margin-top:2px}
+  .appx .feat i{font-style:normal;font-size:24px}
+  .appx h3.st{font-family:Lobster,cursive;font-weight:400;font-size:30px;color:var(--gold);margin:40px 0 6px}
+  .appx .telas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 22px;margin:0 -20px;-webkit-overflow-scrolling:touch}
+  .appx .telas figure{flex:0 0 190px;scroll-snap-align:center;margin:0}
+  .appx .cel{background:#111;border-radius:30px;padding:9px;box-shadow:0 14px 30px #0007;position:relative}
+  .appx .cel:before{content:"";position:absolute;top:13px;left:50%;transform:translateX(-50%);width:56px;height:6px;border-radius:9px;background:#000;z-index:2}
+  .appx .cel img{border-radius:22px;width:100%;display:block}
+  .appx figcaption{font-weight:800;font-size:13.5px;margin-top:10px;color:#fff}
+  .appx .arraste{font-size:12.5px;color:#ffd9dd}
+  .appx .impr{background:var(--cream);color:var(--ink);border-radius:22px;padding:22px 16px;margin-top:30px}
+  .appx .impr h3{font-family:Lobster,cursive;font-weight:400;font-size:28px;color:var(--red)}
+  .appx .impr p{font-size:15px;color:var(--muted);max-width:600px;margin:6px auto 0}
+  .appx .impr img{max-width:640px;width:100%;margin:8px auto 0}
+  .appx .impr ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+  .appx .impr li{background:#fff;border:1px solid #f1e3cf;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700}
+  .appx .cta{margin-top:28px}
+  .appx .cta .fine{color:#ffd9dd;margin-top:10px}
+</style>
+<section class="appx" id="app">
+  <div class="wrap">
+    <span class="selo">⭐ Exclusivo do Kit Completo</span>
+    <span class="eyebrow">Novidade deste Natal</span>
+    <h2>App <span>Noite de Natal</span>: os jogos ganham vida na TV</h2>
+    <p class="sub">Além dos PDFs, quem leva o Completo recebe um app para abrir no celular e espelhar na TV. O sorteio do bingo fala as figuras em voz alta, o quiz tem cronômetro e o placar soma os pontos de cada equipe. Não precisa instalar nada nem ter impressora.</p>
+    <img class="tvimg" src="img/app/app-tv-quiz.webp" alt="Quiz de Natal do App Noite de Natal aberto na TV" loading="lazy">
+    <p class="cap">Quiz de Natal no modo TV: pergunta grande, cronômetro e resposta na tela</p>
+    <div class="feats">
+      <div class="feat"><i>🔔</i><b>Bingo com voz</b><small>Sorteia as figuras e fala o nome em voz alta</small></div>
+      <div class="feat"><i>❓</i><b>Quiz na TV</b><small>36 perguntas com cronômetro e resposta</small></div>
+      <div class="feat"><i>🎭</i><b>Mímica</b><small>48 palavras e cronômetro de 60 segundos</small></div>
+      <div class="feat"><i>🎬</i><b>Filmes em emojis</b><small>Adivinhe o filme e revele na tela</small></div>
+      <div class="feat"><i>🎡</i><b>Roleta de prendas</b><small>Quem perde gira e paga a prenda</small></div>
+      <div class="feat"><i>🎁</i><b>Amigo secreto</b><small>Sorteio no celular, sem papelzinho</small></div>
+      <div class="feat"><i>🎲</i><b>Dado de Natal</b><small>Para a troca de presentes e a trilha</small></div>
+      <div class="feat"><i>🏆</i><b>Placar da família</b><small>Pontos por equipe, ranking ao vivo</small></div>
+    </div>
+
+    <h3 class="st">Veja o app por dentro</h3>
+    <p class="arraste">Arraste para o lado 👉</p>
+    <div class="telas">
+      <figure><div class="cel"><img src="img/app/tela-home.webp" alt="Tela inicial do App Noite de Natal" loading="lazy"></div><figcaption>Tela inicial</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-bingo.webp" alt="Sorteador do bingo de Natal" loading="lazy"></div><figcaption>Sorteador do bingo</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-quiz.webp" alt="Quiz de Natal com resposta revelada" loading="lazy"></div><figcaption>Quiz de Natal</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-roleta.webp" alt="Roleta de prendas" loading="lazy"></div><figcaption>Roleta de prendas</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-mimica.webp" alt="Mímica de Natal com cronômetro" loading="lazy"></div><figcaption>Mímica com cronômetro</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-amigo.webp" alt="Sorteio do amigo secreto no celular" loading="lazy"></div><figcaption>Amigo secreto</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-placar.webp" alt="Placar da família por equipes" loading="lazy"></div><figcaption>Placar da família</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-dado.webp" alt="Dado de Natal para a troca de presentes" loading="lazy"></div><figcaption>Dado de Natal</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-imprimir.webp" alt="Área de jogos para imprimir do app" loading="lazy"></div><figcaption>Jogos para imprimir</figcaption></figure>
+    </div>
+
+    <div class="impr">
+      <h3>E cada jogo separado para imprimir</h3>
+      <p>No app, cada jogo tem seu botão de imprimir. As cartelas de bingo, os caça-palavras e os labirintos saem novos a cada impressão, e dá para salvar em PDF e mandar para a gráfica.</p>
+      <img src="img/app/app-imprimir.webp" alt="Folhas de bingo, caça-palavras, trilha e labirinto impressas pelo app" loading="lazy">
+      <ul><li>Cartelas de bingo</li><li>Quiz + gabarito</li><li>Filmes em emojis</li><li>Cartas de mímica</li><li>Caça-palavras</li><li>Labirintos</li><li>Jogo da memória</li><li>Trilha do Papai Noel</li><li>Troca de presentes</li><li>Rouba-presente</li><li>Plaquinhas para fotos</li><li>Amigo secreto</li></ul>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="https://pay.wiapy.com/Dwy5LS53di">Quero o Completo com o app</a>
+      <p class="fine">O app vem só no Kit Completo · O acesso chega junto com os PDFs</p>
+    </div>
+  </div>
+</section>
+
 <!-- ================= PACOTES ================= -->
 <section class="pricing center" id="pacotes">
   <div class="wrap">
@@ -422,19 +502,21 @@
             <li>Gabarito dos jogos</li>
             <li>PDF em A4 e Carta</li>
             <li>Entrega no WhatsApp</li>
+            <li style="opacity:.6">✗ Sem o App Noite de Natal</li>
           </ul>
         </details>
       </div>
       <div class="plan best">
         <div class="tag">⭐ O mais escolhido</div>
         <h3>Kit Natal Completo</h3>
-        <p class="desc">Todos os jogos + artesanatos de molinha, enfeites e plaquinhas para fotos.</p>
+        <p class="desc">Todos os jogos + o <b>App Noite de Natal</b> para jogar na TV + artesanatos, enfeites e plaquinhas para fotos.</p>
         <div class="price"><span class="cur">R$</span><span class="val">27,90</span><span class="once">pagamento único</span></div>
         <a class="btn" href="https://pay.wiapy.com/Dwy5LS53di">Quero o Completo</a>
         <details class="inclui">
           <summary>Ver o que inclui</summary>
           <ul>
             <li>Tudo do Kit Natal, com mais de 100 jogos</li>
+            <li>📱 App Noite de Natal: bingo com voz, quiz na TV, mímica, roleta, amigo secreto e jogos separados para imprimir <em>EXCLUSIVO</em></li>
             <li>Mais de 30 plaquinhas para fotos <em>BÔNUS</em></li>
             <li>Faixa decorativa "Feliz Natal" <em>BÔNUS</em></li>
             <li>6 personagens de Natal com molinha de papel <em>BÔNUS</em></li>
@@ -487,7 +569,7 @@
 <section class="bonusstack center" id="bonus">
   <div class="wrap narrow">
     <span class="eyebrow" style="color:var(--red)">Só no Kit Completo</span>
-    <h2>5 bônus que acompanham o seu kit</h2>
+    <h2>6 bônus que acompanham o seu kit</h2>
     <p class="sub">Esses itens já vêm inclusos, sem custo a mais, quando você garante o Kit Completo.</p>
     <div class="bonus-timer">
       <span>Todos esses bônus ficam garantidos se você comprar em até:</span>
@@ -508,14 +590,15 @@
     })();
     </script>
     <ul class="bonus-list">
+      <li><span class="b-nome"><img src="img/app/tela-home.webp" alt="App Noite de Natal" class="b-capa" style="object-fit:cover;object-position:top">🆕 App Noite de Natal: jogos na TV e para imprimir</span><span class="b-valor"><s>de R$ 147</s> <b>GRÁTIS</b></span></li>
       <li><span class="b-nome"><img src="img/bonus/personagens.webp" alt="Capa do bônus 6 Personagens de Molinha de Papel" class="b-capa">6 Personagens de Natal de Molinha de Papel</span><span class="b-valor"><s>de R$ 27</s> <b>GRÁTIS</b></span></li>
       <li><span class="b-nome"><img src="img/bonus/enfeites.webp" alt="Capa do bônus 15 Enfeites de Papel" class="b-capa">15 Enfeites de Papel para Montar e Pendurar</span><span class="b-valor"><s>de R$ 47</s> <b>GRÁTIS</b></span></li>
       <li><span class="b-nome"><img src="img/bonus/faixa.webp" alt="Capa do bônus Faixa decorativa Feliz Natal" class="b-capa">Faixa decorativa "Feliz Natal"</span><span class="b-valor"><s>de R$ 67</s> <b>GRÁTIS</b></span></li>
       <li><span class="b-nome"><img src="img/bonus/plaquinhas.webp" alt="Capa do bônus Plaquinhas para Fotos" class="b-capa">Mais de 30 Plaquinhas para Fotos</span><span class="b-valor"><s>de R$ 97</s> <b>GRÁTIS</b></span></li>
       <li><span class="b-nome"><img src="img/bonus/placar.webp" alt="Capa do bônus Placar do Natal" class="b-capa">Placar do Natal: o campeonato da família com placar em tempo real</span><span class="b-valor"><s>de R$ 197</s> <b>GRÁTIS</b></span></li>
     </ul>
-    <div class="bonus-total"><span>Valor total em bônus</span><span class="bt-val"><s>R$ 435,00</s><b>GRÁTIS</b></span></div>
-    <div class="economia"><span class="ico">💰</span><span>Comprando hoje, você <strong>economiza R$ 435,00</strong> em bônus</span></div>
+    <div class="bonus-total"><span>Valor total em bônus</span><span class="bt-val"><s>R$ 582,00</s><b>GRÁTIS</b></span></div>
+    <div class="economia"><span class="ico">💰</span><span>Comprando hoje, você <strong>economiza R$ 582,00</strong> em bônus</span></div>
   </div>
 </section>
 
@@ -534,7 +617,7 @@
       <div class="recap-card best">
         <div class="tag">⭐ O mais escolhido</div>
         <h3>Kit Natal Completo</h3>
-        <p>Jogos + 5 bônus (molinha, enfeites, plaquinhas, faixa e Placar do Natal)</p>
+        <p>Jogos + App Noite de Natal + 5 bônus (molinha, enfeites, plaquinhas, faixa e Placar do Natal)</p>
         <div class="recap-preco">R$ 27,90</div>
         <a class="btn" href="https://pay.wiapy.com/Dwy5LS53di">Quero o Completo</a>
       </div>
@@ -600,7 +683,8 @@ mark();rs()})();
     <details><summary>Preciso imprimir o pacote inteiro?</summary><p>Não. Escolha os jogos que combinam com a sua festa e imprima só essas páginas.</p></details>
     <details><summary>E se eu não tiver impressora?</summary><p>Envie o PDF para uma gráfica ou papelaria e peça a impressão das páginas escolhidas.</p></details>
     <details><summary>Preciso comprar materiais extras?</summary><p>A maioria dos jogos usa só papel e caneta. Alguns pedem um dado ou uma tesoura para recortar.</p></details>
-    <details><summary>Qual é a diferença entre os dois pacotes?</summary><p>O Kit Natal tem os mais de 100 jogos e o gabarito. O Completo inclui tudo isso e mais os bônus de 30 plaquinhas para fotos e faixa decorativa, 6 personagens com molinha de papel, 15 enfeites para montar e pendurar e o Placar do Natal, para fazer um campeonato da família com placar em tempo real no celular, no computador ou na TV.</p></details>
+    <details><summary>Como funciona o App Noite de Natal?</summary><p>É um app que abre direto no navegador do celular ou do computador, sem instalar nada. O link de acesso chega junto com os PDFs do Kit Completo. Para jogar na TV, espelhe a tela do celular ou ligue o computador na TV pelo HDMI. Ele é exclusivo do Kit Completo.</p></details>
+    <details><summary>Qual é a diferença entre os dois pacotes?</summary><p>O Kit Natal tem os mais de 100 jogos e o gabarito. O Completo inclui tudo isso, o App Noite de Natal (bingo com voz, quiz na TV, mímica, roleta, amigo secreto e cada jogo separado para imprimir) e mais os bônus de 30 plaquinhas para fotos e faixa decorativa, 6 personagens com molinha de papel, 15 enfeites para montar e pendurar e o Placar do Natal, para fazer um campeonato da família com placar em tempo real no celular, no computador ou na TV.</p></details>
     <details><summary>Vou receber algo pelos Correios? Tem mensalidade?</summary><p>Não. É um produto 100% digital, com pagamento único. O arquivo fica com você.</p></details>
   </div>
 </section>
@@ -625,14 +709,14 @@ mark();rs()})();
     <div class="m-body">
       <div class="wait">Kit Natal Completo</div>
       <h3 id="upsell-title">Leve o kit completo por menos</h3>
-      <p>Jogos, artesanatos, enfeites e o Placar do Natal para a família inteira.</p>
+      <p>Jogos, o App Noite de Natal para jogar na TV, artesanatos, enfeites e o Placar do Natal.</p>
       <div class="m-grid">
         <figure><img src="img/mockups/capa-basico.webp" alt="Kit Natal em Família com mais de 100 jogos"><figcaption>+100 jogos para animar a ceia</figcaption></figure>
+        <figure><img src="img/app/tela-bingo.webp" alt="App Noite de Natal" style="object-fit:cover;object-position:top"><figcaption>App Noite de Natal na TV</figcaption></figure>
         <figure><img src="img/bonus/personagens.webp" alt="6 personagens de molinha de papel"><figcaption>6 personagens de molinha</figcaption></figure>
         <figure><img src="img/bonus/enfeites.webp" alt="15 enfeites de papel para pendurar"><figcaption>15 enfeites para pendurar</figcaption></figure>
         <figure><img src="img/bonus/placar.webp" alt="Placar do Natal"><figcaption>Placar do Natal em tempo real</figcaption></figure>
         <figure><img src="img/bonus/plaquinhas.webp" alt="Mais de 30 plaquinhas para fotos"><figcaption>+30 plaquinhas para fotos</figcaption></figure>
-        <figure><img src="img/bonus/faixa.webp" alt="Faixa decorativa Feliz Natal"><figcaption>Faixa "Feliz Natal"</figcaption></figure>
       </div>
       <div class="old">De <s>R$ 27,90</s> por</div>
       <div class="new"><small>R$</small> 17,90</div>
