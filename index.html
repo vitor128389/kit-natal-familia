@@ -153,6 +153,7 @@
   .plan .btn{margin:0}
   .inclui{margin-top:12px;border-top:1px solid #0000001a;padding-top:10px}
   .plan.best .inclui{border-top-color:#ffffff40}
+  .inclui-t{font-weight:800;font-size:15px;margin:2px 0 0}.plan .inclui li em{color:var(--ink)}.plan .inclui{margin-top:18px}.plan .inclui li.nao{color:var(--muted)}.plan .inclui li.nao::before{content:"✗";color:var(--muted)}.plan .inclui li:last-child{border-bottom:0}@media(min-width:700px){.plans{align-items:start}}
   .inclui summary{cursor:pointer;list-style:none;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;padding:4px 0}
   .inclui summary::-webkit-details-marker{display:none}
   .inclui summary::after{content:"+";font-size:22px;line-height:1}
@@ -527,30 +528,14 @@
     <h2>Escolha o seu kit de Natal</h2>
     <p class="sub">Dois pacotes digitais. Pagamento único. Entrega imediata no WhatsApp.</p>
     <div class="plans">
-      <div class="plan">
-        <h3>Kit Natal</h3>
-        <p class="desc">Mais de 100 jogos de Natal para reunir a família depois da ceia.</p>
-        <div class="price"><span class="cur">R$</span><span class="val">9,90</span><span class="once">pagamento único</span></div>
-        <a class="btn" href="#" data-open-upsell>Quero os jogos</a>
-        <details class="inclui">
-          <summary>Ver o que inclui</summary>
-          <ul>
-            <li>Mais de 100 jogos de Natal</li>
-            <li>Gabarito dos jogos</li>
-            <li>PDF em A4 e Carta</li>
-            <li>Entrega no WhatsApp</li>
-            <li style="opacity:.6">✗ Sem o App Noite de Natal</li>
-          </ul>
-        </details>
-      </div>
       <div class="plan best">
         <div class="tag">⭐ O mais escolhido</div>
         <h3>Kit Natal Completo</h3>
         <p class="desc">Todos os jogos + o <b>App Noite de Natal</b> para jogar na TV + artesanatos, enfeites e plaquinhas para fotos.</p>
         <div class="price"><span class="cur">R$</span><span class="val">27,90</span><span class="once">pagamento único</span></div>
         <a class="btn" href="https://pay.wiapy.com/Dwy5LS53di">Quero o Completo</a>
-        <details class="inclui">
-          <summary>Ver o que inclui</summary>
+        <div class="inclui">
+          <p class="inclui-t">O que você recebe</p>
           <ul>
             <li>Tudo do Kit Natal, com mais de 100 jogos</li>
             <li>📱 App Noite de Natal: bingo com voz, quiz na TV, mímica, roleta, amigo secreto e jogos separados para imprimir <em>EXCLUSIVO</em></li>
@@ -561,7 +546,23 @@
             <li>Placar do Natal: campeonato da família com placar em tempo real <em>BÔNUS</em></li>
             <li>PDF em A4 e Carta · Entrega no WhatsApp</li>
           </ul>
-        </details>
+        </div>
+      </div>
+      <div class="plan">
+        <h3>Kit Natal</h3>
+        <p class="desc">Mais de 100 jogos de Natal para reunir a família depois da ceia.</p>
+        <div class="price"><span class="cur">R$</span><span class="val">9,90</span><span class="once">pagamento único</span></div>
+        <a class="btn" href="#" data-open-upsell>Quero os jogos</a>
+        <div class="inclui">
+          <p class="inclui-t">O que você recebe</p>
+          <ul>
+            <li>Mais de 100 jogos de Natal</li>
+            <li>Gabarito dos jogos</li>
+            <li>PDF em A4 e Carta</li>
+            <li>Entrega no WhatsApp</li>
+            <li class="nao">Sem o App Noite de Natal e sem os bônus</li>
+          </ul>
+        </div>
       </div>
     </div>
     <div class="garantia">
@@ -610,18 +611,18 @@
     <span class="eyebrow" style="color:var(--red)">Você já está preparando a ceia</span>
     <h2>Agora é só escolher o seu kit</h2>
     <div class="recap-grid">
-      <div class="recap-card">
-        <h3>Kit Natal</h3>
-        <p>Mais de 100 jogos + gabarito</p>
-        <div class="recap-preco">R$ 9,90</div>
-        <a class="btn" href="#" data-open-upsell>Quero os jogos</a>
-      </div>
       <div class="recap-card best">
         <div class="tag">⭐ O mais escolhido</div>
         <h3>Kit Natal Completo</h3>
         <p>Jogos + App Noite de Natal + 5 bônus (molinha, enfeites, plaquinhas, faixa e Placar do Natal)</p>
         <div class="recap-preco">R$ 27,90</div>
         <a class="btn" href="https://pay.wiapy.com/Dwy5LS53di">Quero o Completo</a>
+      </div>
+      <div class="recap-card">
+        <h3>Kit Natal</h3>
+        <p>Mais de 100 jogos + gabarito</p>
+        <div class="recap-preco">R$ 9,90</div>
+        <a class="btn" href="#" data-open-upsell>Quero os jogos</a>
       </div>
     </div>
     <p class="fine">Pagamento único · Entrega no WhatsApp · Garantia de 7 dias</p>
