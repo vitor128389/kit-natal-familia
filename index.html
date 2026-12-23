@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kit Natal em Família: 100+ jogos de Natal para imprimir</title>
 <meta name="description" content="Mais de 100 jogos de Natal prontos para imprimir. Bingo, quiz, amigo secreto, caça-palavras e muito mais. Receba no WhatsApp.">
-<link rel="preload" as="image" href="img/video/sem-e-com.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/mockups/mockup-1.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -285,6 +285,7 @@
   .vtopo{position:relative;width:min(270px,74vw);margin:24px auto 16px;border-radius:22px;border:4px solid #fff;overflow:hidden;box-shadow:0 18px 40px #0005;background:#2a1b12}
   .vtopo video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;cursor:pointer}
   .vtopo button{position:absolute;left:50%;top:10px;transform:translateX(-50%);border:0;border-radius:999px;background:#b90013e6;color:#fff;font:800 13px Montserrat,sans-serif;padding:9px 16px;white-space:nowrap;cursor:pointer;box-shadow:0 6px 18px #0006}
+  .dep-t{margin-top:44px}
   .vtopo button.on{background:#000a}
   .get .carousel{border-color:#eadfcd}
   .get .thumbs button{border-color:#eadfcd}.get .thumbs button.on{border-color:var(--gold)}
@@ -364,10 +365,22 @@
     <p class="lead">Quando a ceia acabar, já tem jogo pronto na mesa. São mais de 100 jogos de Natal para imprimir e chamar todo mundo para a primeira rodada.</p>
     <a class="btn" href="#pacotes">Quero animar meu Natal<small>a partir de R$ 9,90</small></a>
 
-    <div class="vtopo" id="vtopo">
-      <video id="vtopoV" src="img/video/sem-e-com.mp4" poster="img/video/sem-e-com.webp" muted loop playsinline preload="none" width="480" height="854" aria-label="Vídeo: a ceia sem brincadeira e a ceia com brincadeira"></video>
-      <button type="button" id="vtopoB">🔊 Toque para ouvir</button>
+    <div class="carousel" data-carousel>
+      <div class="track">
+        <div class="slide" data-caption="Kit Natal em Família: mais de 100 jogos para imprimir"><img src="img/mockups/mockup-1.webp" alt="Kit Natal em Família com várias páginas de jogos" fetchpriority="high" width="700" height="700"></div>
+        <div class="slide" data-caption="O que você recebe: jogos, gabaritos e bônus"><img src="img/mockups/mockup-2.webp" alt="Lista do que vem no kit" loading="lazy" decoding="async" width="700" height="700"></div>
+        <div class="slide" data-caption="Conheça alguns dos jogos incluídos"><img src="img/mockups/mockup-3.webp" alt="Lista de jogos incluídos no kit" loading="lazy" decoding="async" width="700" height="700"></div>
+        <div class="slide" data-caption="Jogos para crianças, jovens e adultos"><img src="img/mockups/mockup-4.webp" alt="Páginas de jogos para todas as idades" loading="lazy" decoding="async" width="700" height="700"></div>
+        <div class="slide" data-caption="Bônus do Kit Completo: Oficina de Natal"><img src="img/mockups/mockup-5.webp" alt="Páginas de artesanato com molinha e enfeites de papel" loading="lazy" decoding="async" width="700" height="700"></div>
+        <div class="slide" data-caption="Dois formatos de impressão: A4 e Carta"><img src="img/mockups/mockup-6.webp" alt="Páginas prontas para imprimir em A4 ou Carta" loading="lazy" decoding="async" width="700" height="700"></div>
+      </div>
+      <button class="nav prev" aria-label="Anterior">‹</button>
+      <button class="nav next" aria-label="Próximo">›</button>
+      <div class="count">01 / 06</div>
     </div>
+    <p class="caption" data-caption-out>Kit Natal em Família: mais de 100 jogos para imprimir</p>
+    <p class="note">Prévias do material digital. Impressão e materiais não incluídos.</p>
+    <div class="thumbs" data-thumbs></div>
     <p class="meta">Mais de 200 kits vendidos neste Natal<br>Pagamento único · Garantia de 7 dias</p>
   </div>
 </header>
@@ -384,10 +397,16 @@
   </div>
 </section>
 
-<!-- ================= DEPOIMENTOS ================= -->
+<!-- ================= VÍDEO E DEPOIMENTOS ================= -->
 <section class="red-bg proof center" id="depoimentos">
   <div class="wrap">
-    <p class="eyebrow">Do outro lado do WhatsApp</p>
+    <p class="eyebrow">A mesma ceia, dois jeitos</p>
+    <h2>Sem brincadeira e com brincadeira</h2>
+    <div class="vtopo" id="vtopo">
+      <video id="vtopoV" src="img/video/sem-e-com.mp4" poster="img/video/sem-e-com.webp" muted loop playsinline preload="none" width="480" height="854" aria-label="Vídeo: a ceia sem brincadeira e a ceia com brincadeira"></video>
+      <button type="button" id="vtopoB">🔊 Toque para ouvir</button>
+    </div>
+    <p class="eyebrow dep-t">Do outro lado do WhatsApp</p>
     <h2>Quem já usou está contando como foi</h2>
     <p class="sub">Mensagens de famílias que já imprimiram o kit e jogaram juntas.</p>
     <div class="dep-car">
@@ -589,22 +608,6 @@ mark();rs()})();
   <div class="wrap narrow">
     <span class="eyebrow">O que chega no seu WhatsApp</span>
     <h2>Os jogos já estão prontos. Só falta escolher quem começa.</h2>
-    <div class="carousel" data-carousel>
-      <div class="track">
-        <div class="slide" data-caption="Kit Natal em Família: mais de 100 jogos para imprimir"><img src="img/mockups/mockup-1.webp" alt="Kit Natal em Família com várias páginas de jogos" loading="lazy" decoding="async" width="700" height="700"></div>
-        <div class="slide" data-caption="O que você recebe: jogos, gabaritos e bônus"><img src="img/mockups/mockup-2.webp" alt="Lista do que vem no kit" loading="lazy" decoding="async" width="700" height="700"></div>
-        <div class="slide" data-caption="Conheça alguns dos jogos incluídos"><img src="img/mockups/mockup-3.webp" alt="Lista de jogos incluídos no kit" loading="lazy" decoding="async" width="700" height="700"></div>
-        <div class="slide" data-caption="Jogos para crianças, jovens e adultos"><img src="img/mockups/mockup-4.webp" alt="Páginas de jogos para todas as idades" loading="lazy" decoding="async" width="700" height="700"></div>
-        <div class="slide" data-caption="Bônus do Kit Completo: Oficina de Natal"><img src="img/mockups/mockup-5.webp" alt="Páginas de artesanato com molinha e enfeites de papel" loading="lazy" decoding="async" width="700" height="700"></div>
-        <div class="slide" data-caption="Dois formatos de impressão: A4 e Carta"><img src="img/mockups/mockup-6.webp" alt="Páginas prontas para imprimir em A4 ou Carta" loading="lazy" decoding="async" width="700" height="700"></div>
-      </div>
-      <button class="nav prev" aria-label="Anterior">‹</button>
-      <button class="nav next" aria-label="Próximo">›</button>
-      <div class="count">01 / 06</div>
-    </div>
-    <p class="caption" data-caption-out>Kit Natal em Família: mais de 100 jogos para imprimir</p>
-    <p class="note">Prévias do material digital. Impressão e materiais não incluídos.</p>
-    <div class="thumbs" data-thumbs></div>
     <ul class="lista">
       <li>Mais de 100 jogos de Natal para todas as idades</li>
       <li>Gabarito dos quizzes, charadas e passatempos</li>
@@ -782,7 +785,7 @@ mark();rs()})();
   document.querySelectorAll('.hero .btn,#pacotes,.recap,.final .btn').forEach(function(x){io.observe(x);});
 })();
 (function(){
-  // Vídeo do topo: carrega depois da página, toca sem som; o toque liga o som do começo.
+  // Vídeo antes dos depoimentos: carrega ao chegar na tela, toca sem som; o toque liga o som do começo.
   var v=document.getElementById('vtopoV'), b=document.getElementById('vtopoB'), som=false;
   function toca(){ var p=v.play(); if(p) p.catch(function(){}); }
   function liga(){ som=!som; v.muted=!som; if(som) v.currentTime=0; toca(); b.textContent=som?'🔇 Tirar o som':'🔊 Toque para ouvir'; b.classList.toggle('on',som); }
