@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kit Natal em Família: 100+ jogos de Natal para imprimir</title>
 <meta name="description" content="Mais de 100 jogos de Natal prontos para imprimir. Bingo, quiz, amigo secreto, caça-palavras e muito mais. Receba no WhatsApp.">
+<link rel="preload" as="image" href="img/video/sem-e-com.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -15,7 +17,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;font-size:16px}
-  img{max-width:100%;display:block}
+  img{max-width:100%;height:auto;display:block}
   .wrap{max-width:980px;margin:0 auto;padding:0 20px}
   .narrow{max-width:700px;margin:0 auto}
   h1,h2{font-family:Lobster,cursive;font-weight:400;line-height:1.15}
@@ -127,7 +129,7 @@
   .plan ul{list-style:none;margin-bottom:22px}
   .plan li{padding:8px 0 8px 28px;position:relative;font-size:15px;border-bottom:1px solid #f4ead9}
   .plan li::before{content:"✔";position:absolute;left:2px;color:var(--green);font-weight:900}
-  .plan li em{font-style:normal;background:var(--gold);font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:4px}
+  .plan li em{font-style:normal;background:var(--gold);font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:4px}
   .plan .price{text-align:center;margin:auto 0 4px;padding-top:8px}
   .plan .price .cur{font-size:22px;font-weight:800;vertical-align:top;color:var(--red)}
   .plan .price .val{font-size:58px;font-weight:900;color:var(--red);line-height:1}
@@ -165,15 +167,15 @@
   .plan .btn{font-size:16px;padding:16px 18px;white-space:nowrap}
   .plan .price{flex-wrap:nowrap;margin-bottom:12px}
   .plan h3{line-height:1.1}
-  @media(max-width:560px){.pricing{padding-top:30px}.pricing .eyebrow{font-size:11px}.pricing h2{margin:2px 0 4px;font-size:30px}.pricing .sub{font-size:13px;margin-bottom:24px}.plans{gap:20px}.plan{padding:18px 18px 10px}.plan h3{font-size:28px}.plan .desc{font-size:14px;margin-bottom:8px;line-height:1.4}.plan .price .val{font-size:40px}.plan .price .cur{font-size:16px}.inclui{margin-top:8px;padding-top:6px}}
+  @media(max-width:560px){.pricing{padding-top:30px}.pricing .eyebrow{font-size:12px}.pricing h2{margin:2px 0 4px;font-size:30px}.pricing .sub{font-size:13px;margin-bottom:24px}.plans{gap:20px}.plan{padding:18px 18px 10px}.plan h3{font-size:28px}.plan .desc{font-size:14px;margin-bottom:8px;line-height:1.4}.plan .price .val{font-size:40px}.plan .price .cur{font-size:16px}.inclui{margin-top:8px;padding-top:6px}}
 
 
   /* FAQ */
   .faq{background:#fff}
   .faq details{max-width:740px;margin:0 auto 12px;background:var(--cream);border-radius:14px;padding:18px 22px;text-align:left}
-  .faq summary{font-weight:800;cursor:pointer;list-style:none}
+  .faq summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;margin:-10px 0}
   .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";float:right;color:var(--red);font-size:22px;line-height:1}
+  .faq summary::after{content:"+";flex:none;color:var(--red);font-size:22px;line-height:1}
   .faq details[open] summary::after{content:"–"}
   .faq details p{margin-top:10px;color:var(--muted);font-size:15px}
 
@@ -198,14 +200,14 @@
   .modal .m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
   .modal .m-grid figure{background:#fff;border:1px solid #eadfcd;border-radius:12px;padding:6px 6px 8px}
   .modal .m-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block}
-  .modal .m-grid figcaption{font-size:11.5px;font-weight:700;line-height:1.25;margin-top:6px;color:var(--ink)}
+  .modal .m-grid figcaption{font-size:12px;font-weight:700;line-height:1.25;margin-top:6px;color:var(--ink)}
   .modal .old{color:var(--muted);font-size:15px;margin-top:4px}
   .modal .new{font-size:50px;font-weight:900;color:var(--green);line-height:1.05}
   .modal .new small{font-size:22px;vertical-align:top;line-height:2}
   .modal .m-eco{display:inline-block;background:#ffe6b0;color:var(--ink);font-weight:700;font-size:12.5px;padding:4px 12px;border-radius:8px;margin-top:4px}
   .modal .btn{display:block;width:100%;margin-top:14px;padding:16px 18px;font-size:15px}
   .modal .no{display:block;margin-top:12px;font-size:13.5px;color:var(--ink);text-decoration:underline;cursor:pointer;background:none;border:0;width:100%}
-  .modal .m-fine{font-size:11.5px;margin-top:8px}
+  .modal .m-fine{font-size:12px;margin-top:8px}
 
   /* RESUMO DOS PLANOS */
   .recap{background:#fff;padding:56px 0}
@@ -213,7 +215,7 @@
   .recap-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 10px}
   .recap-card{background:var(--cream);border:2px solid #eadfcd;border-radius:18px;padding:20px 12px 18px;position:relative}
   .recap-card.best{background:var(--red);border-color:var(--red);color:#fff}
-  .recap-card .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:800;font-size:10.5px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .recap-card .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:800;font-size:12px;padding:5px 12px;border-radius:999px;white-space:nowrap}
   .recap-card h3{font-family:Lobster,cursive;font-weight:400;font-size:24px;color:var(--green);margin:4px 0}
   .recap-card.best h3{color:#fff}
   .recap-card p{font-size:13px;min-height:52px}
@@ -263,6 +265,17 @@
 
   /* PROVA SOCIAL FLUTUANTE */
 
+  /* AJUSTES DE CELULAR */
+  .modal .m-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .modal .close::after{content:"";position:absolute;inset:-9px}
+  @media(max-width:560px){
+    .plan:has(> .tag){padding-top:28px}
+    .modal .m-top{padding:10px 44px}.modal .m-body{padding:12px 14px 14px}
+    .modal h3{font-size:26px}.modal p{font-size:13px;line-height:1.4}
+    .modal .m-grid{gap:6px;margin:10px 0 8px}.modal .m-grid figure{padding:5px 4px 6px}
+    .modal .m-grid img{aspect-ratio:4/3}.modal .m-grid figcaption{line-height:1.2;margin-top:4px}
+    .modal .new{font-size:42px}.modal .btn{margin-top:10px}
+  }
   /* TOPO NOVO */
   .btn small{display:block;font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:none;margin-top:1px}
   .vtopo{position:relative;width:min(270px,74vw);margin:24px auto 16px;border-radius:22px;border:4px solid #fff;overflow:hidden;box-shadow:0 18px 40px #0005;background:#2a1b12}
@@ -298,7 +311,7 @@
 .jogos-trilho img{display:block;width:210px;height:297px;object-fit:cover;border-radius:14px;background:var(--cream);
   box-shadow:0 10px 24px #2a1b1222;border:1px solid #f0e2c8}
 .jogos-trilho figcaption{margin-top:10px;font-weight:800;font-size:14px;color:var(--green)}
-.jogos-trilho figcaption em{font-style:normal;background:var(--gold);font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:4px;color:var(--ink)}
+.jogos-trilho figcaption em{font-style:normal;background:var(--gold);font-size:12px;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:4px;color:var(--ink)}
 .jogos .nota{color:var(--muted);font-size:14px;margin-top:8px;padding:0 16px}
 @keyframes jogos-rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (max-width:600px){
@@ -360,7 +373,7 @@
   <div class="wrap narrow">
     <span class="eyebrow">Só no Kit Completo</span>
     <h2>Dá até para jogar na TV</h2>
-    <img src="img/app/familia-tv.webp" alt="Família jogando o Quiz de Natal na TV da sala" width="1200" height="800" loading="lazy">
+    <img src="img/app/familia-tv.webp" alt="Família jogando o Quiz de Natal na TV da sala" loading="lazy" decoding="async" width="1000" height="667">
     <p>O App Noite de Natal abre no celular e aparece na TV: bingo com voz, quiz, mímica e placar. Não precisa de impressora.</p>
     <a class="lk" href="#app">Ver o app por dentro ↓</a>
     <p class="note">Imagem ilustrativa.</p>
@@ -376,10 +389,10 @@
     <div class="dep-car">
       <button class="dep-btn dep-prev" type="button" aria-label="Depoimento anterior">‹</button>
       <div class="dep-row" id="depRow">
-        <img src="img/depoimentos/wpp-1.webp" alt="Depoimento da cliente Patrícia no WhatsApp" loading="lazy" width="440">
-        <img src="img/depoimentos/wpp-2.webp" alt="Depoimento da cliente Juliana no WhatsApp" loading="lazy" width="440">
-        <img src="img/depoimentos/wpp-3.webp" alt="Depoimento da cliente Renata no WhatsApp" loading="lazy" width="440">
-        <img src="img/depoimentos/wpp-4.webp" alt="Depoimento de cliente no WhatsApp" loading="lazy" width="440">
+        <img src="img/depoimentos/wpp-1.webp" alt="Depoimento da cliente Patrícia no WhatsApp" loading="lazy" decoding="async" width="440" height="459">
+        <img src="img/depoimentos/wpp-2.webp" alt="Depoimento da cliente Juliana no WhatsApp" loading="lazy" decoding="async" width="440" height="481">
+        <img src="img/depoimentos/wpp-3.webp" alt="Depoimento da cliente Renata no WhatsApp" loading="lazy" decoding="async" width="440" height="459">
+        <img src="img/depoimentos/wpp-4.webp" alt="Depoimento de cliente no WhatsApp" loading="lazy" decoding="async" width="440" height="459">
       </div>
       <button class="dep-btn dep-next" type="button" aria-label="Próximo depoimento">›</button>
     </div>
@@ -395,7 +408,8 @@
 .dep-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#b3121f;font-size:30px;line-height:40px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .dep-prev{left:-6px}.dep-next{right:-6px}
 .dep-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
-.dep-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .2s}
+.dep-dots button{position:relative;width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .2s}
+.dep-dots button::after{content:"";position:absolute;inset:-14px -4px}
 .dep-dots button.on{background:#fff;width:22px;border-radius:6px}
 #depoimentos .dep-row img{width:auto;flex:0 0 78%;max-width:300px}
 @media(min-width:700px){#depoimentos .dep-row img{flex:0 0 calc((100% - 32px)/3);max-width:300px}#depoimentos .dep-row{justify-content:flex-start}}
@@ -424,20 +438,20 @@ mark();rs()})();
 
   <div class="jogos-faixa" id="jogosFaixa">
     <div class="jogos-trilho" id="jogosTrilho">
-      <figure><img src="img/jogos/bingo.webp" alt="Página do Bingo de Natal" loading="lazy" width="210" height="297"><figcaption>Bingo de Natal</figcaption></figure>
-      <figure><img src="img/jogos/quiz.webp" alt="Página do Quiz de Natal" loading="lazy" width="210" height="297"><figcaption>Quiz de Natal</figcaption></figure>
-      <figure><img src="img/jogos/troca-dados.webp" alt="Página da troca de presentes com dados" loading="lazy" width="210" height="297"><figcaption>Troca de presentes com dados</figcaption></figure>
-      <figure><img src="img/jogos/filmes-emojis.webp" alt="Página de filmes de Natal em emojis" loading="lazy" width="210" height="297"><figcaption>Filmes em emojis</figcaption></figure>
-      <figure><img src="img/jogos/trilha.webp" alt="Página da Trilha do Papai Noel" loading="lazy" width="210" height="297"><figcaption>Trilha do Papai Noel</figcaption></figure>
-      <figure><img src="img/jogos/mimica.webp" alt="Página da mímica de Natal" loading="lazy" width="210" height="297"><figcaption>Mímica de Natal</figcaption></figure>
-      <figure><img src="img/jogos/rouba-presente.webp" alt="Página do Rouba-presente" loading="lazy" width="210" height="297"><figcaption>Rouba-presente</figcaption></figure>
-      <figure><img src="img/jogos/sete-erros.webp" alt="Página do jogo dos 7 erros" loading="lazy" width="210" height="297"><figcaption>Jogo dos 7 erros</figcaption></figure>
-      <figure><img src="img/jogos/memoria.webp" alt="Página do jogo da memória" loading="lazy" width="210" height="297"><figcaption>Jogo da memória</figcaption></figure>
-      <figure><img src="img/jogos/caca-palavras.webp" alt="Página do caça-palavras" loading="lazy" width="210" height="297"><figcaption>Caça-palavras</figcaption></figure>
-      <figure><img src="img/jogos/labirinto.webp" alt="Página do labirinto do Papai Noel" loading="lazy" width="210" height="297"><figcaption>Labirinto</figcaption></figure>
-      <figure><img src="img/jogos/colorir.webp" alt="Página de colorir do Papai Noel" loading="lazy" width="210" height="297"><figcaption>Desenhos para colorir</figcaption></figure>
-      <figure><img src="img/jogos/placas-fotos.webp" alt="Plaquinhas para fotos" loading="lazy" width="210" height="297"><figcaption>Plaquinhas para fotos <em>COMPLETO</em></figcaption></figure>
-      <figure><img src="img/jogos/papai-noel-molinha.webp" alt="Papai Noel de molinha de papel" loading="lazy" width="210" height="297"><figcaption>Papai Noel de molinha <em>COMPLETO</em></figcaption></figure>
+      <figure><img src="img/jogos/bingo.webp" alt="Página do Bingo de Natal" loading="lazy" width="210" height="297" decoding="async"><figcaption>Bingo de Natal</figcaption></figure>
+      <figure><img src="img/jogos/quiz.webp" alt="Página do Quiz de Natal" loading="lazy" width="210" height="297" decoding="async"><figcaption>Quiz de Natal</figcaption></figure>
+      <figure><img src="img/jogos/troca-dados.webp" alt="Página da troca de presentes com dados" loading="lazy" width="210" height="297" decoding="async"><figcaption>Troca de presentes com dados</figcaption></figure>
+      <figure><img src="img/jogos/filmes-emojis.webp" alt="Página de filmes de Natal em emojis" loading="lazy" width="210" height="297" decoding="async"><figcaption>Filmes em emojis</figcaption></figure>
+      <figure><img src="img/jogos/trilha.webp" alt="Página da Trilha do Papai Noel" loading="lazy" width="210" height="297" decoding="async"><figcaption>Trilha do Papai Noel</figcaption></figure>
+      <figure><img src="img/jogos/mimica.webp" alt="Página da mímica de Natal" loading="lazy" width="210" height="297" decoding="async"><figcaption>Mímica de Natal</figcaption></figure>
+      <figure><img src="img/jogos/rouba-presente.webp" alt="Página do Rouba-presente" loading="lazy" width="210" height="297" decoding="async"><figcaption>Rouba-presente</figcaption></figure>
+      <figure><img src="img/jogos/sete-erros.webp" alt="Página do jogo dos 7 erros" loading="lazy" width="210" height="297" decoding="async"><figcaption>Jogo dos 7 erros</figcaption></figure>
+      <figure><img src="img/jogos/memoria.webp" alt="Página do jogo da memória" loading="lazy" width="210" height="297" decoding="async"><figcaption>Jogo da memória</figcaption></figure>
+      <figure><img src="img/jogos/caca-palavras.webp" alt="Página do caça-palavras" loading="lazy" width="210" height="297" decoding="async"><figcaption>Caça-palavras</figcaption></figure>
+      <figure><img src="img/jogos/labirinto.webp" alt="Página do labirinto do Papai Noel" loading="lazy" width="210" height="297" decoding="async"><figcaption>Labirinto</figcaption></figure>
+      <figure><img src="img/jogos/colorir.webp" alt="Página de colorir do Papai Noel" loading="lazy" width="210" height="297" decoding="async"><figcaption>Desenhos para colorir</figcaption></figure>
+      <figure><img src="img/jogos/placas-fotos.webp" alt="Plaquinhas para fotos" loading="lazy" width="210" height="297" decoding="async"><figcaption>Plaquinhas para fotos <em>COMPLETO</em></figcaption></figure>
+      <figure><img src="img/jogos/papai-noel-molinha.webp" alt="Papai Noel de molinha de papel" loading="lazy" width="210" height="297" decoding="async"><figcaption>Papai Noel de molinha <em>COMPLETO</em></figcaption></figure>
     </div>
   </div>
 
@@ -493,7 +507,7 @@ mark();rs()})();
     <span class="eyebrow">Novidade deste Natal</span>
     <h2>App <span>Noite de Natal</span>: os jogos ganham vida na TV</h2>
     <p class="sub">Além dos PDFs, quem leva o Completo recebe um app para abrir no celular e espelhar na TV. O sorteio do bingo fala as figuras em voz alta, o quiz tem cronômetro e o placar soma os pontos de cada equipe. Não precisa instalar nada nem ter impressora.</p>
-    <img class="tvimg" src="img/app/app-tv-quiz.webp" alt="Quiz de Natal do App Noite de Natal aberto na TV" loading="lazy">
+    <img class="tvimg" src="img/app/app-tv-quiz.webp" alt="Quiz de Natal do App Noite de Natal aberto na TV" loading="lazy" decoding="async" width="1400" height="1000">
     <p class="cap">Quiz de Natal no modo TV: pergunta grande, cronômetro e resposta na tela</p>
     <div class="feats">
       <div class="feat"><i>🔔</i><b>Bingo com voz</b><small>Sorteia as figuras e fala o nome em voz alta</small></div>
@@ -509,21 +523,21 @@ mark();rs()})();
     <h3 class="st">Veja o app por dentro</h3>
     <p class="arraste">Arraste para o lado 👉</p>
     <div class="telas">
-      <figure><div class="cel"><img src="img/app/tela-home.webp" alt="Tela inicial do App Noite de Natal" loading="lazy"></div><figcaption>Tela inicial</figcaption></figure>
-      <figure><div class="cel"><img src="img/app/tela-bingo.webp" alt="Sorteador do bingo de Natal" loading="lazy"></div><figcaption>Sorteador do bingo</figcaption></figure>
-      <figure><div class="cel"><img src="img/app/tela-quiz.webp" alt="Quiz de Natal com resposta revelada" loading="lazy"></div><figcaption>Quiz de Natal</figcaption></figure>
-      <figure><div class="cel"><img src="img/app/tela-roleta.webp" alt="Roleta de prendas" loading="lazy"></div><figcaption>Roleta de prendas</figcaption></figure>
-      <figure><div class="cel"><img src="img/app/tela-mimica.webp" alt="Mímica de Natal com cronômetro" loading="lazy"></div><figcaption>Mímica com cronômetro</figcaption></figure>
-      <figure><div class="cel"><img src="img/app/tela-amigo.webp" alt="Sorteio do amigo secreto no celular" loading="lazy"></div><figcaption>Amigo secreto</figcaption></figure>
-      <figure><div class="cel"><img src="img/app/tela-placar.webp" alt="Placar da família por equipes" loading="lazy"></div><figcaption>Placar da família</figcaption></figure>
-      <figure><div class="cel"><img src="img/app/tela-dado.webp" alt="Dado de Natal para a troca de presentes" loading="lazy"></div><figcaption>Dado de Natal</figcaption></figure>
-      <figure><div class="cel"><img src="img/app/tela-imprimir.webp" alt="Área de jogos para imprimir do app" loading="lazy"></div><figcaption>Jogos para imprimir</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-home.webp" alt="Tela inicial do App Noite de Natal" loading="lazy" decoding="async" width="540" height="1080"></div><figcaption>Tela inicial</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-bingo.webp" alt="Sorteador do bingo de Natal" loading="lazy" decoding="async" width="540" height="1080"></div><figcaption>Sorteador do bingo</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-quiz.webp" alt="Quiz de Natal com resposta revelada" loading="lazy" decoding="async" width="540" height="1080"></div><figcaption>Quiz de Natal</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-roleta.webp" alt="Roleta de prendas" loading="lazy" decoding="async" width="540" height="1080"></div><figcaption>Roleta de prendas</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-mimica.webp" alt="Mímica de Natal com cronômetro" loading="lazy" decoding="async" width="540" height="1080"></div><figcaption>Mímica com cronômetro</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-amigo.webp" alt="Sorteio do amigo secreto no celular" loading="lazy" decoding="async" width="540" height="1080"></div><figcaption>Amigo secreto</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-placar.webp" alt="Placar da família por equipes" loading="lazy" decoding="async" width="540" height="1080"></div><figcaption>Placar da família</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-dado.webp" alt="Dado de Natal para a troca de presentes" loading="lazy" decoding="async" width="540" height="1080"></div><figcaption>Dado de Natal</figcaption></figure>
+      <figure><div class="cel"><img src="img/app/tela-imprimir.webp" alt="Área de jogos para imprimir do app" loading="lazy" decoding="async" width="540" height="1080"></div><figcaption>Jogos para imprimir</figcaption></figure>
     </div>
 
     <div class="impr">
       <h3>E cada jogo separado para imprimir</h3>
       <p>No app, cada jogo tem seu botão de imprimir. As cartelas de bingo, os caça-palavras e os labirintos saem novos a cada impressão, e dá para salvar em PDF e mandar para a gráfica.</p>
-      <img src="img/app/app-imprimir.webp" alt="Folhas de bingo, caça-palavras, trilha e labirinto impressas pelo app" loading="lazy">
+      <img src="img/app/app-imprimir.webp" alt="Folhas de bingo, caça-palavras, trilha e labirinto impressas pelo app" loading="lazy" decoding="async" width="1100" height="786">
       <ul><li>Cartelas de bingo</li><li>Quiz + gabarito</li><li>Filmes em emojis</li><li>Cartas de mímica</li><li>Caça-palavras</li><li>Labirintos</li><li>Jogo da memória</li><li>Trilha do Papai Noel</li><li>Troca de presentes</li><li>Rouba-presente</li><li>Plaquinhas para fotos</li><li>Amigo secreto</li></ul>
     </div>
 
@@ -541,12 +555,12 @@ mark();rs()})();
     <h2>6 bônus que acompanham o seu kit</h2>
     <p class="sub">Esses itens já vêm inclusos, sem custo a mais, quando você garante o Kit Completo.</p>
     <ul class="bonus-list">
-      <li><span class="b-nome"><img src="img/app/tela-home.webp" alt="App Noite de Natal" class="b-capa" style="object-fit:cover;object-position:top">🆕 App Noite de Natal: jogos na TV e para imprimir</span><span class="b-valor"><b>INCLUSO</b></span></li>
-      <li><span class="b-nome"><img src="img/bonus/personagens.webp" alt="Capa do bônus 6 Personagens de Molinha de Papel" class="b-capa">6 Personagens de Natal de Molinha de Papel</span><span class="b-valor"><b>INCLUSO</b></span></li>
-      <li><span class="b-nome"><img src="img/bonus/enfeites.webp" alt="Capa do bônus 15 Enfeites de Papel" class="b-capa">15 Enfeites de Papel para Montar e Pendurar</span><span class="b-valor"><b>INCLUSO</b></span></li>
-      <li><span class="b-nome"><img src="img/bonus/faixa.webp" alt="Capa do bônus Faixa decorativa Feliz Natal" class="b-capa">Faixa decorativa "Feliz Natal"</span><span class="b-valor"><b>INCLUSO</b></span></li>
-      <li><span class="b-nome"><img src="img/bonus/plaquinhas.webp" alt="Capa do bônus Plaquinhas para Fotos" class="b-capa">Mais de 30 Plaquinhas para Fotos</span><span class="b-valor"><b>INCLUSO</b></span></li>
-      <li><span class="b-nome"><img src="img/bonus/placar.webp" alt="Capa do bônus Placar do Natal" class="b-capa">Placar do Natal: o campeonato da família com placar em tempo real</span><span class="b-valor"><b>INCLUSO</b></span></li>
+      <li><span class="b-nome"><img src="img/app/tela-home.webp" alt="App Noite de Natal" class="b-capa" style="object-fit:cover;object-position:top" loading="lazy" decoding="async" width="540" height="1080">🆕 App Noite de Natal: jogos na TV e para imprimir</span><span class="b-valor"><b>INCLUSO</b></span></li>
+      <li><span class="b-nome"><img src="img/bonus/personagens.webp" alt="Capa do bônus 6 Personagens de Molinha de Papel" class="b-capa" loading="lazy" decoding="async" width="240" height="263">6 Personagens de Natal de Molinha de Papel</span><span class="b-valor"><b>INCLUSO</b></span></li>
+      <li><span class="b-nome"><img src="img/bonus/enfeites.webp" alt="Capa do bônus 15 Enfeites de Papel" class="b-capa" loading="lazy" decoding="async" width="240" height="263">15 Enfeites de Papel para Montar e Pendurar</span><span class="b-valor"><b>INCLUSO</b></span></li>
+      <li><span class="b-nome"><img src="img/bonus/faixa.webp" alt="Capa do bônus Faixa decorativa Feliz Natal" class="b-capa" loading="lazy" decoding="async" width="240" height="263">Faixa decorativa "Feliz Natal"</span><span class="b-valor"><b>INCLUSO</b></span></li>
+      <li><span class="b-nome"><img src="img/bonus/plaquinhas.webp" alt="Capa do bônus Plaquinhas para Fotos" class="b-capa" loading="lazy" decoding="async" width="240" height="263">Mais de 30 Plaquinhas para Fotos</span><span class="b-valor"><b>INCLUSO</b></span></li>
+      <li><span class="b-nome"><img src="img/bonus/placar.webp" alt="Capa do bônus Placar do Natal" class="b-capa" loading="lazy" decoding="async" width="300" height="400">Placar do Natal: o campeonato da família com placar em tempo real</span><span class="b-valor"><b>INCLUSO</b></span></li>
     </ul>
   </div>
 </section>
@@ -613,12 +627,12 @@ mark();rs()})();
     <h2>Os jogos já estão prontos. Só falta escolher quem começa.</h2>
     <div class="carousel" data-carousel>
       <div class="track">
-        <div class="slide" data-caption="Kit Natal em Família: mais de 100 jogos para imprimir"><img src="img/mockups/mockup-1.webp" alt="Kit Natal em Família com várias páginas de jogos"></div>
-        <div class="slide" data-caption="O que você recebe: jogos, gabaritos e bônus"><img src="img/mockups/mockup-2.webp" alt="Lista do que vem no kit" loading="lazy"></div>
-        <div class="slide" data-caption="Conheça alguns dos jogos incluídos"><img src="img/mockups/mockup-3.webp" alt="Lista de jogos incluídos no kit" loading="lazy"></div>
-        <div class="slide" data-caption="Jogos para crianças, jovens e adultos"><img src="img/mockups/mockup-4.webp" alt="Páginas de jogos para todas as idades" loading="lazy"></div>
-        <div class="slide" data-caption="Bônus do Kit Completo: Oficina de Natal"><img src="img/mockups/mockup-5.webp" alt="Páginas de artesanato com molinha e enfeites de papel" loading="lazy"></div>
-        <div class="slide" data-caption="Dois formatos de impressão: A4 e Carta"><img src="img/mockups/mockup-6.webp" alt="Páginas prontas para imprimir em A4 ou Carta" loading="lazy"></div>
+        <div class="slide" data-caption="Kit Natal em Família: mais de 100 jogos para imprimir"><img src="img/mockups/mockup-1.webp" alt="Kit Natal em Família com várias páginas de jogos" loading="lazy" decoding="async" width="700" height="700"></div>
+        <div class="slide" data-caption="O que você recebe: jogos, gabaritos e bônus"><img src="img/mockups/mockup-2.webp" alt="Lista do que vem no kit" loading="lazy" decoding="async" width="700" height="700"></div>
+        <div class="slide" data-caption="Conheça alguns dos jogos incluídos"><img src="img/mockups/mockup-3.webp" alt="Lista de jogos incluídos no kit" loading="lazy" decoding="async" width="700" height="700"></div>
+        <div class="slide" data-caption="Jogos para crianças, jovens e adultos"><img src="img/mockups/mockup-4.webp" alt="Páginas de jogos para todas as idades" loading="lazy" decoding="async" width="700" height="700"></div>
+        <div class="slide" data-caption="Bônus do Kit Completo: Oficina de Natal"><img src="img/mockups/mockup-5.webp" alt="Páginas de artesanato com molinha e enfeites de papel" loading="lazy" decoding="async" width="700" height="700"></div>
+        <div class="slide" data-caption="Dois formatos de impressão: A4 e Carta"><img src="img/mockups/mockup-6.webp" alt="Páginas prontas para imprimir em A4 ou Carta" loading="lazy" decoding="async" width="700" height="700"></div>
       </div>
       <button class="nav prev" aria-label="Anterior">‹</button>
       <button class="nav next" aria-label="Próximo">›</button>
@@ -713,12 +727,12 @@ mark();rs()})();
       <h3 id="upsell-title">Leve o kit completo por menos</h3>
       <p>Jogos, o App Noite de Natal para jogar na TV, artesanatos, enfeites e o Placar do Natal.</p>
       <div class="m-grid">
-        <figure><img src="img/mockups/capa-basico.webp" alt="Kit Natal em Família com mais de 100 jogos"><figcaption>+100 jogos para animar a ceia</figcaption></figure>
-        <figure><img src="img/app/tela-bingo.webp" alt="App Noite de Natal" style="object-fit:cover;object-position:top"><figcaption>App Noite de Natal na TV</figcaption></figure>
-        <figure><img src="img/bonus/personagens.webp" alt="6 personagens de molinha de papel"><figcaption>6 personagens de molinha</figcaption></figure>
-        <figure><img src="img/bonus/enfeites.webp" alt="15 enfeites de papel para pendurar"><figcaption>15 enfeites para pendurar</figcaption></figure>
-        <figure><img src="img/bonus/placar.webp" alt="Placar do Natal"><figcaption>Placar do Natal em tempo real</figcaption></figure>
-        <figure><img src="img/bonus/plaquinhas.webp" alt="Mais de 30 plaquinhas para fotos"><figcaption>+30 plaquinhas para fotos</figcaption></figure>
+        <figure><img src="img/mockups/capa-basico.webp" alt="Kit Natal em Família com mais de 100 jogos" loading="lazy" decoding="async" width="240" height="240"><figcaption>+100 jogos para animar a ceia</figcaption></figure>
+        <figure><img src="img/app/tela-bingo.webp" alt="App Noite de Natal" style="object-fit:cover;object-position:top" loading="lazy" decoding="async" width="540" height="1080"><figcaption>App Noite de Natal na TV</figcaption></figure>
+        <figure><img src="img/bonus/personagens.webp" alt="6 personagens de molinha de papel" loading="lazy" decoding="async" width="240" height="263"><figcaption>6 personagens de molinha</figcaption></figure>
+        <figure><img src="img/bonus/enfeites.webp" alt="15 enfeites de papel para pendurar" loading="lazy" decoding="async" width="240" height="263"><figcaption>15 enfeites para pendurar</figcaption></figure>
+        <figure><img src="img/bonus/placar.webp" alt="Placar do Natal" loading="lazy" decoding="async" width="300" height="400"><figcaption>Placar do Natal em tempo real</figcaption></figure>
+        <figure><img src="img/bonus/plaquinhas.webp" alt="Mais de 30 plaquinhas para fotos" loading="lazy" decoding="async" width="240" height="263"><figcaption>+30 plaquinhas para fotos</figcaption></figure>
       </div>
       <div class="old">De <s>R$ 27,90</s> por</div>
       <div class="new"><small>R$</small> 17,90</div>
@@ -737,7 +751,7 @@ mark();rs()})();
     var count=root.querySelector('.count'), dotsEl=root.querySelector('.dots'), timer;
     if(dotsEl){ for(var k=0;k<n;k++){ var b=document.createElement('button'); b.setAttribute('aria-label','Ir para '+(k+1)); (function(k){b.onclick=function(){manual(k);};})(k); dotsEl.appendChild(b);} }
     var th=root.hasAttribute('data-carousel')?document.querySelector('[data-thumbs]'):null, cap=th?document.querySelector('[data-caption-out]'):null;
-    if(th){ [].forEach.call(slides,function(s,k){ var b=document.createElement('button'); b.setAttribute('aria-label','Ver imagem '+(k+1)); b.innerHTML='<img src="'+s.querySelector('img').getAttribute('src')+'" alt="">'; b.onclick=function(){manual(k);}; th.appendChild(b); }); }
+    if(th){ [].forEach.call(slides,function(s,k){ var b=document.createElement('button'); b.setAttribute('aria-label','Ver imagem '+(k+1)); b.innerHTML='<img src="'+s.querySelector('img').getAttribute('src')+'" alt="" loading="lazy" decoding="async">'; b.onclick=function(){manual(k);}; th.appendChild(b); }); }
     function pad(x){return (x<10?'0':'')+x;}
     function go(k){ i=(k+n)%n; track.style.transform='translateX('+(-100*i)+'%)';
       if(count) count.textContent=pad(i+1)+' / '+pad(n);
@@ -773,6 +787,17 @@ mark();rs()})();
       if(history.replaceState)history.replaceState(null,'','#pacotes');
     });
   });
+})();
+</script>
+
+<!-- ================= FOTOS DOS CARROSSÉIS ================= -->
+<script>
+(function(){
+  // Foto escondida ao lado só baixaria ao aparecer; aqui ela é pedida quando a seção está chegando.
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; io.unobserve(e.target);
+    e.target.querySelectorAll('img[loading="lazy"]').forEach(function(i){ i.loading='eager'; }); }); },{rootMargin:'900px 0px'});
+  document.querySelectorAll('[data-carousel],#depoimentos,.jogos,#app').forEach(function(x){ io.observe(x); });
 })();
 </script>
 
